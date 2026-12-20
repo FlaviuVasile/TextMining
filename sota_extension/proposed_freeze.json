@@ -1,0 +1,58 @@
+{
+  "status": "Proposed only. No modern test access without explicit approval.",
+  "dataset": "taln-ls2n/inspec@dd723264101153ba5ddf3451e65446346000f496",
+  "input": "title LF abstract",
+  "selection": "first 10 dev + first longest by abstract.split()",
+  "model": "google-bert/bert-base-uncased",
+  "model_revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+  "tokenizer_revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+  "judge": "sentence-transformers/paraphrase-MiniLM-L3-v2@4ca70771034acceecb2e72475f72050fcdde4ddc",
+  "source": "EruM16/Attention-Seeker@e12063652d7ce8af7fddd2dae8e72f8aa2468aa8",
+  "primary": "native dynamic BERT reconstruction, equations 2-5 twice",
+  "native": "CoreNLP 4.5.7 tokenize ssplit pos, lowercase, minimum token length 3, maximal (NN.*|JJ)*NN.*, UGIR first-word exclusion, whole spans, remove nested unigrams",
+  "shared": "notebook cell 3, n=3, endpoint stop filtering, original case",
+  "conditions": [
+    "native",
+    "shared"
+  ],
+  "variants": [
+    "dynamic",
+    "single",
+    "uniform"
+  ],
+  "ranking": "descending occurrence sum, divide by occurrence count for unigrams, stable first character then end then creation order, unique Porter keys",
+  "tokens": "first 510 content tokens, CLS SEP excluded, eager attention, full spans",
+  "k": [
+    5,
+    10,
+    15
+  ],
+  "exact": "macro P fixed k, R and AP over g, F1=2h/(k+g), RR, binary nDCG. All and nonempty present",
+  "semantic": "all top 10, Hungarian sum /10, redundancy, cardinality first then cosine, fixed P denominator 10",
+  "thresholds": [
+    0.6,
+    0.7,
+    0.8
+  ],
+  "family": "native dynamic minus TF-IDF, YAKE, TextRank, KeyBERT, MPNet. All F1@10. Two-sided approximate Wilcoxon drop zeros, Holm .05 over five, signed rank biserial, paired 5000 percentile 95% CI",
+  "seeds": {
+    "torch": 42,
+    "bootstrap": 42,
+    "python": 0
+  },
+  "resources": {
+    "cpu": "FP32 inference batch 1 threads 2 interop 1 workers 0",
+    "start_GiB": {
+      "pos": 2.65,
+      "bert": 3.35,
+      "score": 2.6
+    },
+    "abort_free_GiB": 1.5,
+    "peak_cap_GiB": {
+      "pos": 1.45,
+      "bert": 2.1,
+      "score": 1.65
+    }
+  },
+  "failure": "Stop on missing IDs, budget violation or numerical mismatch. Empty lists score zero. No test tuning."
+}

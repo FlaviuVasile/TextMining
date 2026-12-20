@@ -1,0 +1,4 @@
+split,docs,vocabulary,duplicate_text,duplicate_id,prior_text,prior_id
+train,1000,10924,0,0,0,0
+dev,500,7200,0,0,0,0
+test,500,7516,0,0,0,0
