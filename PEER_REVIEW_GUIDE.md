@@ -4,6 +4,8 @@ Compare the supplied commit or local snapshot with the researcher before relying
 
 ## 1. Establish the scope
 
+See the [dependency audit](DEPENDENCY_AUDIT.md) for a Python launcher fallback, explicit kernel selection, observed package versions and resource checks.
+
 Use Windows PowerShell at the root of a pristine copy. Read the scripts before executing them. Keep one untouched copy for comparison. [FILE_MANIFEST.csv](FILE_MANIFEST.csv) maps the research tree to this distribution. [SHA256SUMS](SHA256SUMS) covers the distribution except itself. The manifest excludes its own digest and that of SHA256SUMS to avoid a circular dependency. Check the external inventory or an independently obtained commit hash to authenticate the checksum file.
 
 ```powershell

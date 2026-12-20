@@ -1,0 +1,1254 @@
+source,cell_or_unit,line,kind,expression
+archive/executed/graph_check.ipynb,0,1,stdlib,os
+archive/executed/graph_check.ipynb,0,3,stdlib,re
+archive/executed/graph_check.ipynb,0,3,stdlib,json
+archive/executed/graph_check.ipynb,0,3,stdlib,itertools
+archive/executed/graph_check.ipynb,0,3,stdlib,hashlib
+archive/executed/graph_check.ipynb,0,3,stdlib,subprocess
+archive/executed/graph_check.ipynb,0,3,stdlib,time
+archive/executed/graph_check.ipynb,0,3,stdlib,random
+archive/executed/graph_check.ipynb,0,4,stdlib,pathlib
+archive/executed/graph_check.ipynb,0,5,stdlib,collections
+archive/executed/graph_check.ipynb,0,6,stdlib,functools
+archive/executed/graph_check.ipynb,0,7,external,numpy
+archive/executed/graph_check.ipynb,0,8,external,pandas
+archive/executed/graph_check.ipynb,0,9,external,matplotlib.pyplot
+archive/executed/graph_check.ipynb,0,10,external,networkx
+archive/executed/graph_check.ipynb,0,11,external,torch
+archive/executed/graph_check.ipynb,0,11,external,yake
+archive/executed/graph_check.ipynb,0,12,external,nltk.stem
+archive/executed/graph_check.ipynb,0,13,external,sklearn.feature_extraction.text
+archive/executed/graph_check.ipynb,0,14,external,sentence_transformers
+archive/executed/graph_check.ipynb,0,15,external,scipy.optimize
+archive/executed/graph_check.ipynb,0,16,external,scipy.stats
+archive/executed/graph_check.ipynb,0,17,external,IPython.display
+archive/executed/graph_check.ipynb,0,30,definition,download
+archive/executed/graph_check.ipynb,0,52,definition,encoder
+archive/executed/graph_check.ipynb,0,25,call,Path('cache')
+archive/executed/graph_check.ipynb,0,25,call,Path('results')
+archive/executed/graph_check.ipynb,0,28,call,"folder.mkdir(parents=True, exist_ok=True)"
+archive/executed/graph_check.ipynb,0,40,call,"download(f'https://huggingface.co/datasets/taln-ls2n/inspec/resolve/{revision}/{path.name}', path)"
+archive/executed/graph_check.ipynb,0,54,call,root.mkdir(exist_ok=True)
+archive/executed/graph_check.ipynb,0,55,call,(root / '1_Pooling').mkdir(exist_ok=True)
+archive/executed/graph_check.ipynb,0,57,call,"download(url + 'api/models/sentence-transformers/' + name + '/revision/' + versions[name], root / 'revision.json')"
+archive/executed/graph_check.ipynb,0,64,call,"SentenceTransformer(str(root.resolve()), device='cpu', local_files_only=True)"
+archive/executed/graph_check.ipynb,0,33,call,"subprocess.run(['curl', '-fsSL', '--retry', '3', url, '-o', str(temp)], check=True)"
+archive/executed/graph_check.ipynb,0,34,call,temp.replace(dest)
+archive/executed/graph_check.ipynb,0,58,call,(root / 'revision.json').read_bytes()
+archive/executed/graph_check.ipynb,0,39,resource,.jsonl
+archive/executed/graph_check.ipynb,0,57,resource,revision.json
+archive/executed/graph_check.ipynb,0,63,call,"download(url + 'sentence-transformers/' + name + '/resolve/' + versions[name] + '/' + f, root / f)"
+archive/executed/graph_check.ipynb,0,62,resource,model.safetensors
+archive/executed/graph_check.ipynb,0,62,resource,config.json
+archive/executed/graph_check.ipynb,0,62,resource,tokenizer.json
+archive/executed/graph_check.ipynb,0,62,resource,tokenizer_config.json
+archive/executed/graph_check.ipynb,0,62,resource,special_tokens_map.json
+archive/executed/graph_check.ipynb,0,62,resource,vocab.txt
+archive/executed/graph_check.ipynb,0,62,resource,modules.json
+archive/executed/graph_check.ipynb,0,62,resource,1_Pooling/config.json
+archive/executed/graph_check.ipynb,0,62,resource,sentence_bert_config.json
+archive/executed/graph_check.ipynb,0,62,resource,config_sentence_transformers.json
+archive/executed/graph_check.ipynb,0,41,call,path.read_bytes()
+archive/executed/graph_check.ipynb,0,58,resource,revision.json
+archive/executed/graph_check.ipynb,1,2,definition,runs
+archive/executed/graph_check.ipynb,1,11,definition,candidates
+archive/executed/graph_check.ipynb,1,24,definition,norm
+archive/executed/graph_check.ipynb,1,27,definition,present
+archive/executed/graph_check.ipynb,1,31,definition,unique
+archive/executed/graph_check.ipynb,1,34,definition,clean
+archive/executed/graph_check.ipynb,1,45,definition,exact
+archive/executed/graph_check.ipynb,1,57,definition,assignment
+archive/executed/graph_check.ipynb,2,2,definition,fit
+archive/executed/graph_check.ipynb,2,6,definition,graph
+archive/executed/graph_check.ipynb,2,18,definition,vectors
+archive/executed/graph_check.ipynb,2,35,definition,keybert
+archive/executed/graph_check.ipynb,2,63,definition,extract
+archive/executed/graph_check.ipynb,2,80,definition,yaker
+archive/executed/graph_check.ipynb,2,88,call,(tables / 'frozen.json').read_text()
+archive/executed/graph_check.ipynb,2,31,call,dest.with_suffix('.time').write_text(str(elapsed))
+archive/executed/graph_check.ipynb,2,32,call,"np.save(dest, a)"
+archive/executed/graph_check.ipynb,2,20,resource,.npy
+archive/executed/graph_check.ipynb,2,22,call,np.load(dest)
+archive/executed/graph_check.ipynb,2,48,call,relevance.copy()
+archive/executed/graph_check.ipynb,2,22,call,dest.with_suffix('.time').read_text()
+archive/executed/graph_check.ipynb,2,88,resource,frozen.json
+archive/executed/graph_check.ipynb,2,31,resource,.time
+archive/executed/graph_check.ipynb,2,22,resource,.time
+archive/executed/graph_check.ipynb,2,89,call,(predictions / 'test.jsonl').read_text()
+archive/executed/graph_check.ipynb,2,89,resource,test.jsonl
+archive/executed/graph_check.ipynb,3,1,definition,save
+archive/executed/graph_check.ipynb,3,38,definition,finish
+archive/executed/graph_check.ipynb,3,25,call,"save(pd.DataFrame(quality), 'quality')"
+archive/executed/graph_check.ipynb,3,26,call,"save(pd.DataFrame(stats), 'documents')"
+archive/executed/graph_check.ipynb,3,32,call,"save(summary, 'summary')"
+archive/executed/graph_check.ipynb,3,2,call,"frame.to_csv(folder / (name + '.csv'), index=False)"
+archive/executed/graph_check.ipynb,3,40,call,"fig.savefig(figures / (name + '.png'), dpi=240, bbox_inches='tight')"
+archive/executed/graph_check.ipynb,3,78,call,"save(example, 'weights')"
+archive/executed/graph_check.ipynb,3,2,resource,.csv
+archive/executed/graph_check.ipynb,3,40,resource,.png
+archive/executed/keyphrase_extraction.ipynb,1,1,stdlib,os
+archive/executed/keyphrase_extraction.ipynb,1,3,stdlib,re
+archive/executed/keyphrase_extraction.ipynb,1,3,stdlib,json
+archive/executed/keyphrase_extraction.ipynb,1,3,stdlib,itertools
+archive/executed/keyphrase_extraction.ipynb,1,3,stdlib,hashlib
+archive/executed/keyphrase_extraction.ipynb,1,3,stdlib,subprocess
+archive/executed/keyphrase_extraction.ipynb,1,3,stdlib,time
+archive/executed/keyphrase_extraction.ipynb,1,3,stdlib,random
+archive/executed/keyphrase_extraction.ipynb,1,4,stdlib,pathlib
+archive/executed/keyphrase_extraction.ipynb,1,5,stdlib,collections
+archive/executed/keyphrase_extraction.ipynb,1,6,stdlib,functools
+archive/executed/keyphrase_extraction.ipynb,1,7,external,numpy
+archive/executed/keyphrase_extraction.ipynb,1,8,external,pandas
+archive/executed/keyphrase_extraction.ipynb,1,9,external,matplotlib.pyplot
+archive/executed/keyphrase_extraction.ipynb,1,10,external,networkx
+archive/executed/keyphrase_extraction.ipynb,1,11,external,torch
+archive/executed/keyphrase_extraction.ipynb,1,11,external,yake
+archive/executed/keyphrase_extraction.ipynb,1,12,external,nltk.stem
+archive/executed/keyphrase_extraction.ipynb,1,13,external,sklearn.feature_extraction.text
+archive/executed/keyphrase_extraction.ipynb,1,14,external,sentence_transformers
+archive/executed/keyphrase_extraction.ipynb,1,15,external,scipy.optimize
+archive/executed/keyphrase_extraction.ipynb,1,16,external,scipy.stats
+archive/executed/keyphrase_extraction.ipynb,1,17,external,IPython.display
+archive/executed/keyphrase_extraction.ipynb,1,30,definition,download
+archive/executed/keyphrase_extraction.ipynb,1,52,definition,encoder
+archive/executed/keyphrase_extraction.ipynb,1,25,call,Path('cache')
+archive/executed/keyphrase_extraction.ipynb,1,25,call,Path('results')
+archive/executed/keyphrase_extraction.ipynb,1,28,call,"folder.mkdir(parents=True, exist_ok=True)"
+archive/executed/keyphrase_extraction.ipynb,1,40,call,"download(f'https://huggingface.co/datasets/taln-ls2n/inspec/resolve/{revision}/{path.name}', path)"
+archive/executed/keyphrase_extraction.ipynb,1,54,call,root.mkdir(exist_ok=True)
+archive/executed/keyphrase_extraction.ipynb,1,55,call,(root / '1_Pooling').mkdir(exist_ok=True)
+archive/executed/keyphrase_extraction.ipynb,1,57,call,"download(url + 'api/models/sentence-transformers/' + name + '/revision/' + versions[name], root / 'revision.json')"
+archive/executed/keyphrase_extraction.ipynb,1,64,call,"SentenceTransformer(str(root.resolve()), device='cpu', local_files_only=True)"
+archive/executed/keyphrase_extraction.ipynb,1,33,call,"subprocess.run(['curl', '-fsSL', '--retry', '3', url, '-o', str(temp)], check=True)"
+archive/executed/keyphrase_extraction.ipynb,1,34,call,temp.replace(dest)
+archive/executed/keyphrase_extraction.ipynb,1,58,call,(root / 'revision.json').read_bytes()
+archive/executed/keyphrase_extraction.ipynb,1,39,resource,.jsonl
+archive/executed/keyphrase_extraction.ipynb,1,57,resource,revision.json
+archive/executed/keyphrase_extraction.ipynb,1,63,call,"download(url + 'sentence-transformers/' + name + '/resolve/' + versions[name] + '/' + f, root / f)"
+archive/executed/keyphrase_extraction.ipynb,1,62,resource,model.safetensors
+archive/executed/keyphrase_extraction.ipynb,1,62,resource,config.json
+archive/executed/keyphrase_extraction.ipynb,1,62,resource,tokenizer.json
+archive/executed/keyphrase_extraction.ipynb,1,62,resource,tokenizer_config.json
+archive/executed/keyphrase_extraction.ipynb,1,62,resource,special_tokens_map.json
+archive/executed/keyphrase_extraction.ipynb,1,62,resource,vocab.txt
+archive/executed/keyphrase_extraction.ipynb,1,62,resource,modules.json
+archive/executed/keyphrase_extraction.ipynb,1,62,resource,1_Pooling/config.json
+archive/executed/keyphrase_extraction.ipynb,1,62,resource,sentence_bert_config.json
+archive/executed/keyphrase_extraction.ipynb,1,62,resource,config_sentence_transformers.json
+archive/executed/keyphrase_extraction.ipynb,1,41,call,path.read_bytes()
+archive/executed/keyphrase_extraction.ipynb,1,58,resource,revision.json
+archive/executed/keyphrase_extraction.ipynb,3,2,definition,runs
+archive/executed/keyphrase_extraction.ipynb,3,11,definition,candidates
+archive/executed/keyphrase_extraction.ipynb,3,24,definition,norm
+archive/executed/keyphrase_extraction.ipynb,3,27,definition,present
+archive/executed/keyphrase_extraction.ipynb,3,31,definition,unique
+archive/executed/keyphrase_extraction.ipynb,3,39,definition,baseline_order
+archive/executed/keyphrase_extraction.ipynb,3,43,definition,clean
+archive/executed/keyphrase_extraction.ipynb,3,54,definition,exact
+archive/executed/keyphrase_extraction.ipynb,3,66,definition,assignment
+archive/executed/keyphrase_extraction.ipynb,5,2,definition,fit
+archive/executed/keyphrase_extraction.ipynb,5,6,definition,graph
+archive/executed/keyphrase_extraction.ipynb,5,18,definition,vectors
+archive/executed/keyphrase_extraction.ipynb,5,35,definition,keybert
+archive/executed/keyphrase_extraction.ipynb,5,63,definition,extract
+archive/executed/keyphrase_extraction.ipynb,5,80,definition,yaker
+archive/executed/keyphrase_extraction.ipynb,5,31,call,dest.with_suffix('.time').write_text(str(elapsed))
+archive/executed/keyphrase_extraction.ipynb,5,32,call,"np.save(dest, a)"
+archive/executed/keyphrase_extraction.ipynb,5,20,resource,.npy
+archive/executed/keyphrase_extraction.ipynb,5,22,call,np.load(dest)
+archive/executed/keyphrase_extraction.ipynb,5,48,call,relevance.copy()
+archive/executed/keyphrase_extraction.ipynb,5,22,call,dest.with_suffix('.time').read_text()
+archive/executed/keyphrase_extraction.ipynb,5,31,resource,.time
+archive/executed/keyphrase_extraction.ipynb,5,22,resource,.time
+archive/executed/keyphrase_extraction.ipynb,7,13,call,"validation.to_csv(tables / 'validation.csv', index=False)"
+archive/executed/keyphrase_extraction.ipynb,7,14,call,"(tables / 'frozen.json').write_text(json.dumps(best, indent=2))"
+archive/executed/keyphrase_extraction.ipynb,7,13,resource,validation.csv
+archive/executed/keyphrase_extraction.ipynb,7,14,resource,frozen.json
+archive/executed/keyphrase_extraction.ipynb,9,1,external,threadpoolctl
+archive/executed/keyphrase_extraction.ipynb,9,27,call,"(predictions / 'test.jsonl').open('w', encoding='utf8')"
+archive/executed/keyphrase_extraction.ipynb,9,27,resource,test.jsonl
+archive/executed/keyphrase_extraction.ipynb,11,1,definition,save
+archive/executed/keyphrase_extraction.ipynb,11,38,definition,finish
+archive/executed/keyphrase_extraction.ipynb,11,25,call,"save(pd.DataFrame(quality), 'quality')"
+archive/executed/keyphrase_extraction.ipynb,11,26,call,"save(pd.DataFrame(stats), 'documents')"
+archive/executed/keyphrase_extraction.ipynb,11,32,call,"save(summary, 'summary')"
+archive/executed/keyphrase_extraction.ipynb,11,2,call,"frame.to_csv(folder / (name + '.csv'), index=False)"
+archive/executed/keyphrase_extraction.ipynb,11,40,call,"fig.savefig(figures / (name + '.png'), dpi=240, bbox_inches='tight')"
+archive/executed/keyphrase_extraction.ipynb,11,78,call,"save(example, 'weights')"
+archive/executed/keyphrase_extraction.ipynb,11,2,resource,.csv
+archive/executed/keyphrase_extraction.ipynb,11,40,resource,.png
+archive/executed/keyphrase_extraction.ipynb,13,22,call,"save(pd.DataFrame(detail), 'documents', metrics)"
+archive/executed/keyphrase_extraction.ipynb,13,23,call,"save(pd.DataFrame(semantic), 'semantic', metrics)"
+archive/executed/keyphrase_extraction.ipynb,13,24,call,"save(detail.groupby(['method', 'scope', 'k']).mean(numeric_only=True).reset_index().rename(columns={'AP': 'MAP', 'RR': 'MRR'}), 'exact', metrics)"
+archive/executed/keyphrase_extraction.ipynb,13,26,call,"save(semantic.groupby('method').agg(similarity=('similarity', 'mean'), redundancy=('redundancy', 'mean'), seconds=('seconds', 'mean'), total=('seconds', 'sum'), wall_total=('wall', 'sum')).reset_index(), 'efficiency', metrics)"
+archive/executed/keyphrase_extraction.ipynb,15,6,definition,interval
+archive/executed/keyphrase_extraction.ipynb,15,8,call,"save(pd.DataFrame([(m, wide[m].mean(), *interval(wide[m])) for m in main], columns=['method', 'mean', 'low', 'high']), 'intervals')"
+archive/executed/keyphrase_extraction.ipynb,15,27,call,"save(pd.DataFrame(groups), 'groups')"
+archive/executed/keyphrase_extraction.ipynb,15,20,call,"save(tests, 'paired')"
+archive/executed/keyphrase_extraction.ipynb,17,2,definition,bars
+archive/executed/keyphrase_extraction.ipynb,19,1,definition,inspect_document
+archive/executed/keyphrase_extraction.ipynb,19,20,call,"(predictions / 'examples.json').write_text(json.dumps(examples, indent=2), encoding='utf8')"
+archive/executed/keyphrase_extraction.ipynb,19,20,resource,examples.json
+archive/executed/keyphrase_extraction.ipynb,21,1,definition,demo
+archive/executed/pre_correction.ipynb,1,1,stdlib,os
+archive/executed/pre_correction.ipynb,1,3,stdlib,re
+archive/executed/pre_correction.ipynb,1,3,stdlib,json
+archive/executed/pre_correction.ipynb,1,3,stdlib,itertools
+archive/executed/pre_correction.ipynb,1,3,stdlib,hashlib
+archive/executed/pre_correction.ipynb,1,3,stdlib,subprocess
+archive/executed/pre_correction.ipynb,1,3,stdlib,time
+archive/executed/pre_correction.ipynb,1,3,stdlib,random
+archive/executed/pre_correction.ipynb,1,4,stdlib,pathlib
+archive/executed/pre_correction.ipynb,1,5,stdlib,collections
+archive/executed/pre_correction.ipynb,1,6,stdlib,functools
+archive/executed/pre_correction.ipynb,1,7,external,numpy
+archive/executed/pre_correction.ipynb,1,8,external,pandas
+archive/executed/pre_correction.ipynb,1,9,external,matplotlib.pyplot
+archive/executed/pre_correction.ipynb,1,10,external,networkx
+archive/executed/pre_correction.ipynb,1,11,external,torch
+archive/executed/pre_correction.ipynb,1,11,external,yake
+archive/executed/pre_correction.ipynb,1,12,external,nltk.stem
+archive/executed/pre_correction.ipynb,1,13,external,sklearn.feature_extraction.text
+archive/executed/pre_correction.ipynb,1,14,external,sentence_transformers
+archive/executed/pre_correction.ipynb,1,15,external,scipy.optimize
+archive/executed/pre_correction.ipynb,1,16,external,scipy.stats
+archive/executed/pre_correction.ipynb,1,17,external,IPython.display
+archive/executed/pre_correction.ipynb,1,30,definition,download
+archive/executed/pre_correction.ipynb,1,52,definition,encoder
+archive/executed/pre_correction.ipynb,1,25,call,Path('cache')
+archive/executed/pre_correction.ipynb,1,25,call,Path('results')
+archive/executed/pre_correction.ipynb,1,28,call,"folder.mkdir(parents=True, exist_ok=True)"
+archive/executed/pre_correction.ipynb,1,40,call,"download(f'https://huggingface.co/datasets/taln-ls2n/inspec/resolve/{revision}/{path.name}', path)"
+archive/executed/pre_correction.ipynb,1,54,call,root.mkdir(exist_ok=True)
+archive/executed/pre_correction.ipynb,1,55,call,(root / '1_Pooling').mkdir(exist_ok=True)
+archive/executed/pre_correction.ipynb,1,57,call,"download(url + 'api/models/sentence-transformers/' + name + '/revision/' + versions[name], root / 'revision.json')"
+archive/executed/pre_correction.ipynb,1,64,call,"SentenceTransformer(str(root.resolve()), device='cpu', local_files_only=True)"
+archive/executed/pre_correction.ipynb,1,33,call,"subprocess.run(['curl', '-fsSL', '--retry', '3', url, '-o', str(temp)], check=True)"
+archive/executed/pre_correction.ipynb,1,34,call,temp.replace(dest)
+archive/executed/pre_correction.ipynb,1,58,call,(root / 'revision.json').read_bytes()
+archive/executed/pre_correction.ipynb,1,39,resource,.jsonl
+archive/executed/pre_correction.ipynb,1,57,resource,revision.json
+archive/executed/pre_correction.ipynb,1,63,call,"download(url + 'sentence-transformers/' + name + '/resolve/' + versions[name] + '/' + f, root / f)"
+archive/executed/pre_correction.ipynb,1,62,resource,model.safetensors
+archive/executed/pre_correction.ipynb,1,62,resource,config.json
+archive/executed/pre_correction.ipynb,1,62,resource,tokenizer.json
+archive/executed/pre_correction.ipynb,1,62,resource,tokenizer_config.json
+archive/executed/pre_correction.ipynb,1,62,resource,special_tokens_map.json
+archive/executed/pre_correction.ipynb,1,62,resource,vocab.txt
+archive/executed/pre_correction.ipynb,1,62,resource,modules.json
+archive/executed/pre_correction.ipynb,1,62,resource,1_Pooling/config.json
+archive/executed/pre_correction.ipynb,1,62,resource,sentence_bert_config.json
+archive/executed/pre_correction.ipynb,1,62,resource,config_sentence_transformers.json
+archive/executed/pre_correction.ipynb,1,41,call,path.read_bytes()
+archive/executed/pre_correction.ipynb,1,58,resource,revision.json
+archive/executed/pre_correction.ipynb,3,2,definition,runs
+archive/executed/pre_correction.ipynb,3,11,definition,candidates
+archive/executed/pre_correction.ipynb,3,24,definition,norm
+archive/executed/pre_correction.ipynb,3,27,definition,present
+archive/executed/pre_correction.ipynb,3,31,definition,unique
+archive/executed/pre_correction.ipynb,3,34,definition,clean
+archive/executed/pre_correction.ipynb,3,45,definition,exact
+archive/executed/pre_correction.ipynb,3,57,definition,assignment
+archive/executed/pre_correction.ipynb,5,2,definition,fit
+archive/executed/pre_correction.ipynb,5,6,definition,graph
+archive/executed/pre_correction.ipynb,5,18,definition,vectors
+archive/executed/pre_correction.ipynb,5,35,definition,keybert
+archive/executed/pre_correction.ipynb,5,63,definition,extract
+archive/executed/pre_correction.ipynb,5,80,definition,yaker
+archive/executed/pre_correction.ipynb,5,31,call,dest.with_suffix('.time').write_text(str(elapsed))
+archive/executed/pre_correction.ipynb,5,32,call,"np.save(dest, a)"
+archive/executed/pre_correction.ipynb,5,20,resource,.npy
+archive/executed/pre_correction.ipynb,5,22,call,np.load(dest)
+archive/executed/pre_correction.ipynb,5,48,call,relevance.copy()
+archive/executed/pre_correction.ipynb,5,22,call,dest.with_suffix('.time').read_text()
+archive/executed/pre_correction.ipynb,5,31,resource,.time
+archive/executed/pre_correction.ipynb,5,22,resource,.time
+archive/executed/pre_correction.ipynb,7,13,call,"validation.to_csv(tables / 'validation.csv', index=False)"
+archive/executed/pre_correction.ipynb,7,14,call,"(tables / 'frozen.json').write_text(json.dumps(best, indent=2))"
+archive/executed/pre_correction.ipynb,7,13,resource,validation.csv
+archive/executed/pre_correction.ipynb,7,14,resource,frozen.json
+archive/executed/pre_correction.ipynb,9,1,external,threadpoolctl
+archive/executed/pre_correction.ipynb,9,27,call,"(predictions / 'test.jsonl').open('w', encoding='utf8')"
+archive/executed/pre_correction.ipynb,9,27,resource,test.jsonl
+archive/executed/pre_correction.ipynb,11,1,definition,save
+archive/executed/pre_correction.ipynb,11,38,definition,finish
+archive/executed/pre_correction.ipynb,11,25,call,"save(pd.DataFrame(quality), 'quality')"
+archive/executed/pre_correction.ipynb,11,26,call,"save(pd.DataFrame(stats), 'documents')"
+archive/executed/pre_correction.ipynb,11,32,call,"save(summary, 'summary')"
+archive/executed/pre_correction.ipynb,11,2,call,"frame.to_csv(folder / (name + '.csv'), index=False)"
+archive/executed/pre_correction.ipynb,11,40,call,"fig.savefig(figures / (name + '.png'), dpi=240, bbox_inches='tight')"
+archive/executed/pre_correction.ipynb,11,78,call,"save(example, 'weights')"
+archive/executed/pre_correction.ipynb,11,2,resource,.csv
+archive/executed/pre_correction.ipynb,11,40,resource,.png
+archive/executed/pre_correction.ipynb,13,22,call,"save(pd.DataFrame(detail), 'documents', metrics)"
+archive/executed/pre_correction.ipynb,13,23,call,"save(pd.DataFrame(semantic), 'semantic', metrics)"
+archive/executed/pre_correction.ipynb,13,24,call,"save(detail.groupby(['method', 'scope', 'k']).mean(numeric_only=True).reset_index().rename(columns={'AP': 'MAP', 'RR': 'MRR'}), 'exact', metrics)"
+archive/executed/pre_correction.ipynb,13,26,call,"save(semantic.groupby('method').agg(similarity=('similarity', 'mean'), redundancy=('redundancy', 'mean'), seconds=('seconds', 'mean'), total=('seconds', 'sum'), wall_total=('wall', 'sum')).reset_index(), 'efficiency', metrics)"
+archive/executed/pre_correction.ipynb,15,6,definition,interval
+archive/executed/pre_correction.ipynb,15,8,call,"save(pd.DataFrame([(m, wide[m].mean(), *interval(wide[m])) for m in main], columns=['method', 'mean', 'low', 'high']), 'intervals')"
+archive/executed/pre_correction.ipynb,15,27,call,"save(pd.DataFrame(groups), 'groups')"
+archive/executed/pre_correction.ipynb,15,20,call,"save(tests, 'paired')"
+archive/executed/pre_correction.ipynb,17,2,definition,bars
+archive/executed/pre_correction.ipynb,19,1,definition,inspect_document
+archive/executed/pre_correction.ipynb,19,20,call,"(predictions / 'examples.json').write_text(json.dumps(examples, indent=2), encoding='utf8')"
+archive/executed/pre_correction.ipynb,19,20,resource,examples.json
+archive/executed/pre_correction.ipynb,21,1,definition,demo
+archive/executed/replay.ipynb,1,1,stdlib,os
+archive/executed/replay.ipynb,1,3,stdlib,re
+archive/executed/replay.ipynb,1,3,stdlib,json
+archive/executed/replay.ipynb,1,3,stdlib,itertools
+archive/executed/replay.ipynb,1,3,stdlib,hashlib
+archive/executed/replay.ipynb,1,3,stdlib,subprocess
+archive/executed/replay.ipynb,1,3,stdlib,time
+archive/executed/replay.ipynb,1,3,stdlib,random
+archive/executed/replay.ipynb,1,4,stdlib,pathlib
+archive/executed/replay.ipynb,1,5,stdlib,collections
+archive/executed/replay.ipynb,1,6,stdlib,functools
+archive/executed/replay.ipynb,1,7,external,numpy
+archive/executed/replay.ipynb,1,8,external,pandas
+archive/executed/replay.ipynb,1,9,external,matplotlib.pyplot
+archive/executed/replay.ipynb,1,10,external,networkx
+archive/executed/replay.ipynb,1,11,external,torch
+archive/executed/replay.ipynb,1,11,external,yake
+archive/executed/replay.ipynb,1,12,external,nltk.stem
+archive/executed/replay.ipynb,1,13,external,sklearn.feature_extraction.text
+archive/executed/replay.ipynb,1,14,external,sentence_transformers
+archive/executed/replay.ipynb,1,15,external,scipy.optimize
+archive/executed/replay.ipynb,1,16,external,scipy.stats
+archive/executed/replay.ipynb,1,17,external,IPython.display
+archive/executed/replay.ipynb,1,30,definition,download
+archive/executed/replay.ipynb,1,52,definition,encoder
+archive/executed/replay.ipynb,1,25,call,Path('cache')
+archive/executed/replay.ipynb,1,25,call,Path('results')
+archive/executed/replay.ipynb,1,28,call,"folder.mkdir(parents=True, exist_ok=True)"
+archive/executed/replay.ipynb,1,40,call,"download(f'https://huggingface.co/datasets/taln-ls2n/inspec/resolve/{revision}/{path.name}', path)"
+archive/executed/replay.ipynb,1,54,call,root.mkdir(exist_ok=True)
+archive/executed/replay.ipynb,1,55,call,(root / '1_Pooling').mkdir(exist_ok=True)
+archive/executed/replay.ipynb,1,57,call,"download(url + 'api/models/sentence-transformers/' + name + '/revision/' + versions[name], root / 'revision.json')"
+archive/executed/replay.ipynb,1,64,call,"SentenceTransformer(str(root.resolve()), device='cpu', local_files_only=True)"
+archive/executed/replay.ipynb,1,33,call,"subprocess.run(['curl', '-fsSL', '--retry', '3', url, '-o', str(temp)], check=True)"
+archive/executed/replay.ipynb,1,34,call,temp.replace(dest)
+archive/executed/replay.ipynb,1,58,call,(root / 'revision.json').read_bytes()
+archive/executed/replay.ipynb,1,39,resource,.jsonl
+archive/executed/replay.ipynb,1,57,resource,revision.json
+archive/executed/replay.ipynb,1,63,call,"download(url + 'sentence-transformers/' + name + '/resolve/' + versions[name] + '/' + f, root / f)"
+archive/executed/replay.ipynb,1,62,resource,model.safetensors
+archive/executed/replay.ipynb,1,62,resource,config.json
+archive/executed/replay.ipynb,1,62,resource,tokenizer.json
+archive/executed/replay.ipynb,1,62,resource,tokenizer_config.json
+archive/executed/replay.ipynb,1,62,resource,special_tokens_map.json
+archive/executed/replay.ipynb,1,62,resource,vocab.txt
+archive/executed/replay.ipynb,1,62,resource,modules.json
+archive/executed/replay.ipynb,1,62,resource,1_Pooling/config.json
+archive/executed/replay.ipynb,1,62,resource,sentence_bert_config.json
+archive/executed/replay.ipynb,1,62,resource,config_sentence_transformers.json
+archive/executed/replay.ipynb,1,41,call,path.read_bytes()
+archive/executed/replay.ipynb,1,58,resource,revision.json
+archive/executed/replay.ipynb,3,2,definition,runs
+archive/executed/replay.ipynb,3,11,definition,candidates
+archive/executed/replay.ipynb,3,24,definition,norm
+archive/executed/replay.ipynb,3,27,definition,present
+archive/executed/replay.ipynb,3,31,definition,unique
+archive/executed/replay.ipynb,3,34,definition,clean
+archive/executed/replay.ipynb,3,45,definition,exact
+archive/executed/replay.ipynb,3,57,definition,assignment
+archive/executed/replay.ipynb,5,2,definition,fit
+archive/executed/replay.ipynb,5,6,definition,graph
+archive/executed/replay.ipynb,5,18,definition,vectors
+archive/executed/replay.ipynb,5,35,definition,keybert
+archive/executed/replay.ipynb,5,63,definition,extract
+archive/executed/replay.ipynb,5,80,definition,yaker
+archive/executed/replay.ipynb,5,31,call,dest.with_suffix('.time').write_text(str(elapsed))
+archive/executed/replay.ipynb,5,32,call,"np.save(dest, a)"
+archive/executed/replay.ipynb,5,20,resource,.npy
+archive/executed/replay.ipynb,5,22,call,np.load(dest)
+archive/executed/replay.ipynb,5,48,call,relevance.copy()
+archive/executed/replay.ipynb,5,22,call,dest.with_suffix('.time').read_text()
+archive/executed/replay.ipynb,5,31,resource,.time
+archive/executed/replay.ipynb,5,22,resource,.time
+archive/executed/replay.ipynb,7,13,call,"validation.to_csv(tables / 'validation.csv', index=False)"
+archive/executed/replay.ipynb,7,14,call,"(tables / 'frozen.json').write_text(json.dumps(best, indent=2))"
+archive/executed/replay.ipynb,7,13,resource,validation.csv
+archive/executed/replay.ipynb,7,14,resource,frozen.json
+archive/executed/replay.ipynb,9,1,external,threadpoolctl
+archive/executed/replay.ipynb,9,27,call,"(predictions / 'test.jsonl').open('w', encoding='utf8')"
+archive/executed/replay.ipynb,9,27,resource,test.jsonl
+archive/executed/replay.ipynb,11,1,definition,save
+archive/executed/replay.ipynb,11,38,definition,finish
+archive/executed/replay.ipynb,11,25,call,"save(pd.DataFrame(quality), 'quality')"
+archive/executed/replay.ipynb,11,26,call,"save(pd.DataFrame(stats), 'documents')"
+archive/executed/replay.ipynb,11,32,call,"save(summary, 'summary')"
+archive/executed/replay.ipynb,11,2,call,"frame.to_csv(folder / (name + '.csv'), index=False)"
+archive/executed/replay.ipynb,11,40,call,"fig.savefig(figures / (name + '.png'), dpi=240, bbox_inches='tight')"
+archive/executed/replay.ipynb,11,77,call,"save(example, 'weights')"
+archive/executed/replay.ipynb,11,2,resource,.csv
+archive/executed/replay.ipynb,11,40,resource,.png
+archive/executed/replay.ipynb,13,22,call,"save(pd.DataFrame(detail), 'documents', metrics)"
+archive/executed/replay.ipynb,13,23,call,"save(pd.DataFrame(semantic), 'semantic', metrics)"
+archive/executed/replay.ipynb,13,24,call,"save(detail.groupby(['method', 'scope', 'k']).mean(numeric_only=True).reset_index().rename(columns={'AP': 'MAP', 'RR': 'MRR'}), 'exact', metrics)"
+archive/executed/replay.ipynb,13,26,call,"save(semantic.groupby('method').agg(similarity=('similarity', 'mean'), redundancy=('redundancy', 'mean'), seconds=('seconds', 'mean'), total=('seconds', 'sum'), wall_total=('wall', 'sum')).reset_index(), 'efficiency', metrics)"
+archive/executed/replay.ipynb,15,6,definition,interval
+archive/executed/replay.ipynb,15,8,call,"save(pd.DataFrame([(m, wide[m].mean(), *interval(wide[m])) for m in main], columns=['method', 'mean', 'low', 'high']), 'intervals')"
+archive/executed/replay.ipynb,15,27,call,"save(pd.DataFrame(groups), 'groups')"
+archive/executed/replay.ipynb,15,20,call,"save(tests, 'paired')"
+archive/executed/replay.ipynb,17,2,definition,bars
+archive/executed/replay.ipynb,19,1,definition,inspect_document
+archive/executed/replay.ipynb,19,20,call,"(predictions / 'examples.json').write_text(json.dumps(examples, indent=2), encoding='utf8')"
+archive/executed/replay.ipynb,19,20,resource,examples.json
+archive/executed/replay.ipynb,21,1,definition,demo
+archive/graph_check.ipynb,0,1,stdlib,os
+archive/graph_check.ipynb,0,3,stdlib,re
+archive/graph_check.ipynb,0,3,stdlib,json
+archive/graph_check.ipynb,0,3,stdlib,itertools
+archive/graph_check.ipynb,0,3,stdlib,hashlib
+archive/graph_check.ipynb,0,3,stdlib,subprocess
+archive/graph_check.ipynb,0,3,stdlib,time
+archive/graph_check.ipynb,0,3,stdlib,random
+archive/graph_check.ipynb,0,4,stdlib,pathlib
+archive/graph_check.ipynb,0,5,stdlib,collections
+archive/graph_check.ipynb,0,6,stdlib,functools
+archive/graph_check.ipynb,0,7,external,numpy
+archive/graph_check.ipynb,0,8,external,pandas
+archive/graph_check.ipynb,0,9,external,matplotlib.pyplot
+archive/graph_check.ipynb,0,10,external,networkx
+archive/graph_check.ipynb,0,11,external,torch
+archive/graph_check.ipynb,0,11,external,yake
+archive/graph_check.ipynb,0,12,external,nltk.stem
+archive/graph_check.ipynb,0,13,external,sklearn.feature_extraction.text
+archive/graph_check.ipynb,0,14,external,sentence_transformers
+archive/graph_check.ipynb,0,15,external,scipy.optimize
+archive/graph_check.ipynb,0,16,external,scipy.stats
+archive/graph_check.ipynb,0,17,external,IPython.display
+archive/graph_check.ipynb,0,30,definition,download
+archive/graph_check.ipynb,0,52,definition,encoder
+archive/graph_check.ipynb,0,25,call,Path('cache')
+archive/graph_check.ipynb,0,25,call,Path('results')
+archive/graph_check.ipynb,0,28,call,"folder.mkdir(parents=True, exist_ok=True)"
+archive/graph_check.ipynb,0,40,call,"download(f'https://huggingface.co/datasets/taln-ls2n/inspec/resolve/{revision}/{path.name}', path)"
+archive/graph_check.ipynb,0,54,call,root.mkdir(exist_ok=True)
+archive/graph_check.ipynb,0,55,call,(root / '1_Pooling').mkdir(exist_ok=True)
+archive/graph_check.ipynb,0,57,call,"download(url + 'api/models/sentence-transformers/' + name + '/revision/' + versions[name], root / 'revision.json')"
+archive/graph_check.ipynb,0,64,call,"SentenceTransformer(str(root.resolve()), device='cpu', local_files_only=True)"
+archive/graph_check.ipynb,0,33,call,"subprocess.run(['curl', '-fsSL', '--retry', '3', url, '-o', str(temp)], check=True)"
+archive/graph_check.ipynb,0,34,call,temp.replace(dest)
+archive/graph_check.ipynb,0,58,call,(root / 'revision.json').read_bytes()
+archive/graph_check.ipynb,0,39,resource,.jsonl
+archive/graph_check.ipynb,0,57,resource,revision.json
+archive/graph_check.ipynb,0,63,call,"download(url + 'sentence-transformers/' + name + '/resolve/' + versions[name] + '/' + f, root / f)"
+archive/graph_check.ipynb,0,62,resource,model.safetensors
+archive/graph_check.ipynb,0,62,resource,config.json
+archive/graph_check.ipynb,0,62,resource,tokenizer.json
+archive/graph_check.ipynb,0,62,resource,tokenizer_config.json
+archive/graph_check.ipynb,0,62,resource,special_tokens_map.json
+archive/graph_check.ipynb,0,62,resource,vocab.txt
+archive/graph_check.ipynb,0,62,resource,modules.json
+archive/graph_check.ipynb,0,62,resource,1_Pooling/config.json
+archive/graph_check.ipynb,0,62,resource,sentence_bert_config.json
+archive/graph_check.ipynb,0,62,resource,config_sentence_transformers.json
+archive/graph_check.ipynb,0,41,call,path.read_bytes()
+archive/graph_check.ipynb,0,58,resource,revision.json
+archive/graph_check.ipynb,1,2,definition,runs
+archive/graph_check.ipynb,1,11,definition,candidates
+archive/graph_check.ipynb,1,24,definition,norm
+archive/graph_check.ipynb,1,27,definition,present
+archive/graph_check.ipynb,1,31,definition,unique
+archive/graph_check.ipynb,1,34,definition,clean
+archive/graph_check.ipynb,1,45,definition,exact
+archive/graph_check.ipynb,1,57,definition,assignment
+archive/graph_check.ipynb,2,2,definition,fit
+archive/graph_check.ipynb,2,6,definition,graph
+archive/graph_check.ipynb,2,18,definition,vectors
+archive/graph_check.ipynb,2,35,definition,keybert
+archive/graph_check.ipynb,2,63,definition,extract
+archive/graph_check.ipynb,2,80,definition,yaker
+archive/graph_check.ipynb,2,88,call,(tables / 'frozen.json').read_text()
+archive/graph_check.ipynb,2,31,call,dest.with_suffix('.time').write_text(str(elapsed))
+archive/graph_check.ipynb,2,32,call,"np.save(dest, a)"
+archive/graph_check.ipynb,2,20,resource,.npy
+archive/graph_check.ipynb,2,22,call,np.load(dest)
+archive/graph_check.ipynb,2,48,call,relevance.copy()
+archive/graph_check.ipynb,2,22,call,dest.with_suffix('.time').read_text()
+archive/graph_check.ipynb,2,88,resource,frozen.json
+archive/graph_check.ipynb,2,31,resource,.time
+archive/graph_check.ipynb,2,22,resource,.time
+archive/graph_check.ipynb,2,89,call,(predictions / 'test.jsonl').read_text()
+archive/graph_check.ipynb,2,89,resource,test.jsonl
+archive/graph_check.ipynb,3,1,definition,save
+archive/graph_check.ipynb,3,38,definition,finish
+archive/graph_check.ipynb,3,25,call,"save(pd.DataFrame(quality), 'quality')"
+archive/graph_check.ipynb,3,26,call,"save(pd.DataFrame(stats), 'documents')"
+archive/graph_check.ipynb,3,32,call,"save(summary, 'summary')"
+archive/graph_check.ipynb,3,2,call,"frame.to_csv(folder / (name + '.csv'), index=False)"
+archive/graph_check.ipynb,3,40,call,"fig.savefig(figures / (name + '.png'), dpi=240, bbox_inches='tight')"
+archive/graph_check.ipynb,3,78,call,"save(example, 'weights')"
+archive/graph_check.ipynb,3,2,resource,.csv
+archive/graph_check.ipynb,3,40,resource,.png
+archive/helpers/download.py,script,1,stdlib,json
+archive/helpers/download.py,script,1,stdlib,subprocess
+archive/helpers/download.py,script,1,stdlib,pathlib
+archive/helpers/download.py,script,1,stdlib,concurrent.futures
+archive/helpers/download.py,script,2,definition,fetch
+archive/helpers/download.py,script,5,definition,get
+archive/helpers/download.py,script,4,call,root.mkdir(exist_ok=True)
+archive/helpers/download.py,script,3,call,pathlib.Path('cache')
+archive/helpers/download.py,script,6,call,"subprocess.run(['curl.exe', '-fsSL', '--retry', '4', url, '-o', str(path)], check=True)"
+archive/helpers/download.py,script,7,resource,revision.json
+archive/helpers/download.py,script,9,call,meta.read_bytes()
+archive/helpers/download.py,script,14,call,dest.parent.mkdir(exist_ok=True)
+archive/helpers/download.py,script,12,resource,model.safetensors
+archive/helpers/download.py,script,12,resource,config.json
+archive/helpers/download.py,script,12,resource,tokenizer.json
+archive/helpers/download.py,script,12,resource,tokenizer_config.json
+archive/helpers/download.py,script,12,resource,special_tokens_map.json
+archive/helpers/download.py,script,12,resource,vocab.txt
+archive/helpers/download.py,script,12,resource,modules.json
+archive/helpers/download.py,script,12,resource,1_Pooling/config.json
+archive/helpers/download.py,script,12,resource,sentence_bert_config.json
+archive/helpers/download.py,script,12,resource,config_sentence_transformers.json
+archive/helpers/download.py,script,18,call,dest.with_suffix('.part').replace(dest)
+archive/helpers/finalize.py,script,1,stdlib,pathlib
+archive/helpers/finalize.py,script,2,external,nbformat
+archive/helpers/finalize.py,script,2,stdlib,shutil
+archive/helpers/finalize.py,script,2,stdlib,json
+archive/helpers/finalize.py,script,3,external,pandas
+archive/helpers/finalize.py,script,4,external,numpy
+archive/helpers/finalize.py,script,5,call,"nbformat.read('cache/replay.ipynb', 4)"
+archive/helpers/finalize.py,script,14,call,"shutil.copyfile('cache/graph_review.png', 'results/figures/graph.png')"
+archive/helpers/finalize.py,script,15,call,Path('cache/findings.md').read_text(encoding='utf8')
+archive/helpers/finalize.py,script,24,call,"nbformat.write(nb, 'keyphrase_extraction.ipynb')"
+archive/helpers/finalize.py,script,25,call,pd.read_csv('cache/first_semantic.csv')
+archive/helpers/finalize.py,script,26,call,pd.read_csv('results/metrics/semantic.csv')
+archive/helpers/finalize.py,script,5,resource,cache/replay.ipynb
+archive/helpers/finalize.py,script,14,resource,cache/graph_review.png
+archive/helpers/finalize.py,script,14,resource,results/figures/graph.png
+archive/helpers/finalize.py,script,24,resource,keyphrase_extraction.ipynb
+archive/helpers/finalize.py,script,25,resource,cache/first_semantic.csv
+archive/helpers/finalize.py,script,26,resource,results/metrics/semantic.csv
+archive/helpers/finalize.py,script,34,call,"open('AUDIT.md', 'a', encoding='utf8')"
+archive/helpers/finalize.py,script,6,call,"nbformat.read('cache/graph_check.ipynb', 4)"
+archive/helpers/finalize.py,script,15,call,Path('cache/findings.md')
+archive/helpers/finalize.py,script,28,call,open('results/predictions/test.jsonl')
+archive/helpers/finalize.py,script,34,resource,AUDIT.md
+archive/helpers/finalize.py,script,6,resource,cache/graph_check.ipynb
+archive/helpers/finalize.py,script,15,resource,cache/findings.md
+archive/helpers/finalize.py,script,28,resource,results/predictions/test.jsonl
+archive/helpers/finalize.py,script,36,call,pd.read_csv('cache/first.csv')
+archive/helpers/finalize.py,script,36,resource,cache/first.csv
+archive/helpers/graph_check.py,script,1,stdlib,pathlib
+archive/helpers/graph_check.py,script,2,external,nbformat
+archive/helpers/graph_check.py,script,2,stdlib,os
+archive/helpers/graph_check.py,script,2,stdlib,sys
+archive/helpers/graph_check.py,script,3,external,nbclient
+archive/helpers/graph_check.py,script,5,call,"nbformat.read('keyphrase_extraction.ipynb', 4)"
+archive/helpers/graph_check.py,script,6,call,"nb.cells[11].source.replace('nx.spring_layout(sub,seed=seed,k=.8,iterations=150)', 'nx.circular_layout(sub)').replace('axis.margins(.18)', 'axis.margins(.16)\naxis.set_axis_off()').replace('font_size=9', 'font_size=10').replace(""edge_color="
+archive/helpers/graph_check.py,script,14,call,"NotebookClient(check, timeout=240, kernel_name='python3').execute()"
+archive/helpers/graph_check.py,script,16,call,"nbformat.write(check, 'cache/graph_check.ipynb')"
+archive/helpers/graph_check.py,script,5,resource,keyphrase_extraction.ipynb
+archive/helpers/graph_check.py,script,16,resource,cache/graph_check.ipynb
+archive/helpers/graph_check.py,script,6,call,"nb.cells[11].source.replace('nx.spring_layout(sub,seed=seed,k=.8,iterations=150)', 'nx.circular_layout(sub)').replace('axis.margins(.18)', 'axis.margins(.16)\naxis.set_axis_off()').replace('font_size=9', 'font_size=10')"
+archive/helpers/graph_check.py,script,13,call,"graph_source.replace(""finish(fig,'graph')"", ""finish(fig,'graph_review')"").replace(""figures/(name+'.png')"", ""cache/(name+'.png')"")"
+archive/helpers/graph_check.py,script,13,resource,figures/(name+'.png')
+archive/helpers/graph_check.py,script,13,resource,cache/(name+'.png')
+archive/helpers/graph_check.py,script,4,call,Path(sys.executable)
+archive/helpers/graph_check.py,script,6,call,"nb.cells[11].source.replace('nx.spring_layout(sub,seed=seed,k=.8,iterations=150)', 'nx.circular_layout(sub)').replace('axis.margins(.18)', 'axis.margins(.16)\naxis.set_axis_off()')"
+archive/helpers/graph_check.py,script,13,call,"graph_source.replace(""finish(fig,'graph')"", ""finish(fig,'graph_review')"")"
+archive/helpers/graph_check.py,script,6,call,"nb.cells[11].source.replace('nx.spring_layout(sub,seed=seed,k=.8,iterations=150)', 'nx.circular_layout(sub)')"
+archive/helpers/replay.py,script,1,stdlib,pathlib
+archive/helpers/replay.py,script,2,stdlib,json
+archive/helpers/replay.py,script,2,stdlib,os
+archive/helpers/replay.py,script,2,stdlib,sys
+archive/helpers/replay.py,script,2,stdlib,time
+archive/helpers/replay.py,script,2,stdlib,hashlib
+archive/helpers/replay.py,script,3,external,nbformat
+archive/helpers/replay.py,script,4,external,nbclient
+archive/helpers/replay.py,script,10,definition,evidence
+archive/helpers/replay.py,script,15,definition,report
+archive/helpers/replay.py,script,7,call,Path('keyphrase_extraction.ipynb')
+archive/helpers/replay.py,script,8,call,"nbformat.read(path, as_version=4)"
+archive/helpers/replay.py,script,26,call,"nbformat.write(nb, path)"
+archive/helpers/replay.py,script,7,resource,keyphrase_extraction.ipynb
+archive/helpers/replay.py,script,19,call,client.execute()
+archive/helpers/replay.py,script,21,call,"nbformat.write(nb, 'cache/replay.ipynb')"
+archive/helpers/replay.py,script,21,resource,cache/replay.ipynb
+archive/helpers/replay.py,script,6,call,Path('cache')
+archive/helpers/replay.py,script,11,call,Path('results').rglob('*')
+archive/helpers/replay.py,script,5,call,Path(sys.executable)
+archive/helpers/replay.py,script,11,call,p.read_bytes()
+archive/helpers/replay.py,script,11,call,Path('results')
+archive/helpers/replay.py,script,12,resource,.csv
+archive/helpers/replay.py,script,12,resource,.json
+archive/helpers/replay.py,script,12,resource,.jsonl
+archive/helpers/report.py,script,1,stdlib,pathlib
+archive/helpers/report.py,script,2,external,pandas
+archive/helpers/report.py,script,2,stdlib,json
+archive/helpers/report.py,script,3,external,tabulate
+archive/helpers/report.py,script,5,definition,read
+archive/helpers/report.py,script,7,definition,table
+archive/helpers/report.py,script,11,definition,section
+archive/helpers/report.py,script,4,call,Path('results')
+archive/helpers/report.py,script,9,call,Path('cache/audit_base.md').read_text(encoding='utf8')
+archive/helpers/report.py,script,13,call,read('documents')
+archive/helpers/report.py,script,14,call,read('summary')
+archive/helpers/report.py,script,20,call,"read('exact', 'metrics')"
+archive/helpers/report.py,script,39,call,"Path('AUDIT.md').write_text('\n\n'.join(parts) + '\n', encoding='utf8')"
+archive/helpers/report.py,script,6,call,pd.read_csv(root / folder / (name + '.csv'))
+archive/helpers/report.py,script,15,resource,Corpus · figures/corpus.png
+archive/helpers/report.py,script,17,resource,Selection · figures/validation.png
+archive/helpers/report.py,script,19,resource,Worked example · figures/graph.png
+archive/helpers/report.py,script,21,resource,Retrieval · figures/retrieval.png
+archive/helpers/report.py,script,25,resource,Cost and ablations · figures/tradeoffs.png
+archive/helpers/report.py,script,29,resource,Paired inference and groups · figures/comparisons.png
+archive/helpers/report.py,script,33,resource,"The first two records follow. Review pairs are (cosine, prediction, reference). See predictions/examples.json for full lists including every missed target."
+archive/helpers/report.py,script,34,call,(root / 'predictions/examples.json').read_text(encoding='utf8')
+archive/helpers/report.py,script,9,call,Path('cache/audit_base.md')
+archive/helpers/report.py,script,17,call,read('validation')
+archive/helpers/report.py,script,18,call,"(root / 'tables/frozen.json').read_text().replace('\n', ' ')"
+archive/helpers/report.py,script,19,call,read('weights')
+archive/helpers/report.py,script,24,call,"read('efficiency', 'metrics')"
+archive/helpers/report.py,script,30,call,read('groups')
+archive/helpers/report.py,script,39,call,Path('AUDIT.md')
+archive/helpers/report.py,script,9,resource,cache/audit_base.md
+archive/helpers/report.py,script,39,resource,AUDIT.md
+archive/helpers/report.py,script,6,resource,.csv
+archive/helpers/report.py,script,15,call,read('quality')
+archive/helpers/report.py,script,18,call,(root / 'tables/frozen.json').read_text()
+archive/helpers/report.py,script,29,call,read(f)
+archive/helpers/report.py,script,34,resource,predictions/examples.json
+archive/helpers/report.py,script,18,resource,tables/frozen.json
+archive/helpers/report.py,script,38,call,Path('requirements.txt').read_text()
+archive/helpers/report.py,script,38,call,Path('requirements.txt')
+archive/helpers/report.py,script,38,resource,requirements.txt
+archive/replay.ipynb,1,1,stdlib,os
+archive/replay.ipynb,1,3,stdlib,re
+archive/replay.ipynb,1,3,stdlib,json
+archive/replay.ipynb,1,3,stdlib,itertools
+archive/replay.ipynb,1,3,stdlib,hashlib
+archive/replay.ipynb,1,3,stdlib,subprocess
+archive/replay.ipynb,1,3,stdlib,time
+archive/replay.ipynb,1,3,stdlib,random
+archive/replay.ipynb,1,4,stdlib,pathlib
+archive/replay.ipynb,1,5,stdlib,collections
+archive/replay.ipynb,1,6,stdlib,functools
+archive/replay.ipynb,1,7,external,numpy
+archive/replay.ipynb,1,8,external,pandas
+archive/replay.ipynb,1,9,external,matplotlib.pyplot
+archive/replay.ipynb,1,10,external,networkx
+archive/replay.ipynb,1,11,external,torch
+archive/replay.ipynb,1,11,external,yake
+archive/replay.ipynb,1,12,external,nltk.stem
+archive/replay.ipynb,1,13,external,sklearn.feature_extraction.text
+archive/replay.ipynb,1,14,external,sentence_transformers
+archive/replay.ipynb,1,15,external,scipy.optimize
+archive/replay.ipynb,1,16,external,scipy.stats
+archive/replay.ipynb,1,17,external,IPython.display
+archive/replay.ipynb,1,30,definition,download
+archive/replay.ipynb,1,52,definition,encoder
+archive/replay.ipynb,1,25,call,Path('cache')
+archive/replay.ipynb,1,25,call,Path('results')
+archive/replay.ipynb,1,28,call,"folder.mkdir(parents=True, exist_ok=True)"
+archive/replay.ipynb,1,40,call,"download(f'https://huggingface.co/datasets/taln-ls2n/inspec/resolve/{revision}/{path.name}', path)"
+archive/replay.ipynb,1,54,call,root.mkdir(exist_ok=True)
+archive/replay.ipynb,1,55,call,(root / '1_Pooling').mkdir(exist_ok=True)
+archive/replay.ipynb,1,57,call,"download(url + 'api/models/sentence-transformers/' + name + '/revision/' + versions[name], root / 'revision.json')"
+archive/replay.ipynb,1,64,call,"SentenceTransformer(str(root.resolve()), device='cpu', local_files_only=True)"
+archive/replay.ipynb,1,33,call,"subprocess.run(['curl', '-fsSL', '--retry', '3', url, '-o', str(temp)], check=True)"
+archive/replay.ipynb,1,34,call,temp.replace(dest)
+archive/replay.ipynb,1,58,call,(root / 'revision.json').read_bytes()
+archive/replay.ipynb,1,39,resource,.jsonl
+archive/replay.ipynb,1,57,resource,revision.json
+archive/replay.ipynb,1,63,call,"download(url + 'sentence-transformers/' + name + '/resolve/' + versions[name] + '/' + f, root / f)"
+archive/replay.ipynb,1,62,resource,model.safetensors
+archive/replay.ipynb,1,62,resource,config.json
+archive/replay.ipynb,1,62,resource,tokenizer.json
+archive/replay.ipynb,1,62,resource,tokenizer_config.json
+archive/replay.ipynb,1,62,resource,special_tokens_map.json
+archive/replay.ipynb,1,62,resource,vocab.txt
+archive/replay.ipynb,1,62,resource,modules.json
+archive/replay.ipynb,1,62,resource,1_Pooling/config.json
+archive/replay.ipynb,1,62,resource,sentence_bert_config.json
+archive/replay.ipynb,1,62,resource,config_sentence_transformers.json
+archive/replay.ipynb,1,41,call,path.read_bytes()
+archive/replay.ipynb,1,58,resource,revision.json
+archive/replay.ipynb,3,2,definition,runs
+archive/replay.ipynb,3,11,definition,candidates
+archive/replay.ipynb,3,24,definition,norm
+archive/replay.ipynb,3,27,definition,present
+archive/replay.ipynb,3,31,definition,unique
+archive/replay.ipynb,3,34,definition,clean
+archive/replay.ipynb,3,45,definition,exact
+archive/replay.ipynb,3,57,definition,assignment
+archive/replay.ipynb,5,2,definition,fit
+archive/replay.ipynb,5,6,definition,graph
+archive/replay.ipynb,5,18,definition,vectors
+archive/replay.ipynb,5,35,definition,keybert
+archive/replay.ipynb,5,63,definition,extract
+archive/replay.ipynb,5,80,definition,yaker
+archive/replay.ipynb,5,31,call,dest.with_suffix('.time').write_text(str(elapsed))
+archive/replay.ipynb,5,32,call,"np.save(dest, a)"
+archive/replay.ipynb,5,20,resource,.npy
+archive/replay.ipynb,5,22,call,np.load(dest)
+archive/replay.ipynb,5,48,call,relevance.copy()
+archive/replay.ipynb,5,22,call,dest.with_suffix('.time').read_text()
+archive/replay.ipynb,5,31,resource,.time
+archive/replay.ipynb,5,22,resource,.time
+archive/replay.ipynb,7,13,call,"validation.to_csv(tables / 'validation.csv', index=False)"
+archive/replay.ipynb,7,14,call,"(tables / 'frozen.json').write_text(json.dumps(best, indent=2))"
+archive/replay.ipynb,7,13,resource,validation.csv
+archive/replay.ipynb,7,14,resource,frozen.json
+archive/replay.ipynb,9,1,external,threadpoolctl
+archive/replay.ipynb,9,27,call,"(predictions / 'test.jsonl').open('w', encoding='utf8')"
+archive/replay.ipynb,9,27,resource,test.jsonl
+archive/replay.ipynb,11,1,definition,save
+archive/replay.ipynb,11,38,definition,finish
+archive/replay.ipynb,11,25,call,"save(pd.DataFrame(quality), 'quality')"
+archive/replay.ipynb,11,26,call,"save(pd.DataFrame(stats), 'documents')"
+archive/replay.ipynb,11,32,call,"save(summary, 'summary')"
+archive/replay.ipynb,11,2,call,"frame.to_csv(folder / (name + '.csv'), index=False)"
+archive/replay.ipynb,11,40,call,"fig.savefig(figures / (name + '.png'), dpi=240, bbox_inches='tight')"
+archive/replay.ipynb,11,77,call,"save(example, 'weights')"
+archive/replay.ipynb,11,2,resource,.csv
+archive/replay.ipynb,11,40,resource,.png
+archive/replay.ipynb,13,22,call,"save(pd.DataFrame(detail), 'documents', metrics)"
+archive/replay.ipynb,13,23,call,"save(pd.DataFrame(semantic), 'semantic', metrics)"
+archive/replay.ipynb,13,24,call,"save(detail.groupby(['method', 'scope', 'k']).mean(numeric_only=True).reset_index().rename(columns={'AP': 'MAP', 'RR': 'MRR'}), 'exact', metrics)"
+archive/replay.ipynb,13,26,call,"save(semantic.groupby('method').agg(similarity=('similarity', 'mean'), redundancy=('redundancy', 'mean'), seconds=('seconds', 'mean'), total=('seconds', 'sum'), wall_total=('wall', 'sum')).reset_index(), 'efficiency', metrics)"
+archive/replay.ipynb,15,6,definition,interval
+archive/replay.ipynb,15,8,call,"save(pd.DataFrame([(m, wide[m].mean(), *interval(wide[m])) for m in main], columns=['method', 'mean', 'low', 'high']), 'intervals')"
+archive/replay.ipynb,15,27,call,"save(pd.DataFrame(groups), 'groups')"
+archive/replay.ipynb,15,20,call,"save(tests, 'paired')"
+archive/replay.ipynb,17,2,definition,bars
+archive/replay.ipynb,19,1,definition,inspect_document
+archive/replay.ipynb,19,20,call,"(predictions / 'examples.json').write_text(json.dumps(examples, indent=2), encoding='utf8')"
+archive/replay.ipynb,19,20,resource,examples.json
+archive/replay.ipynb,21,1,definition,demo
+keyphrase_extraction.ipynb,1,1,stdlib,os
+keyphrase_extraction.ipynb,1,3,stdlib,re
+keyphrase_extraction.ipynb,1,3,stdlib,json
+keyphrase_extraction.ipynb,1,3,stdlib,itertools
+keyphrase_extraction.ipynb,1,3,stdlib,hashlib
+keyphrase_extraction.ipynb,1,3,stdlib,subprocess
+keyphrase_extraction.ipynb,1,3,stdlib,time
+keyphrase_extraction.ipynb,1,3,stdlib,random
+keyphrase_extraction.ipynb,1,4,stdlib,pathlib
+keyphrase_extraction.ipynb,1,5,stdlib,collections
+keyphrase_extraction.ipynb,1,6,stdlib,functools
+keyphrase_extraction.ipynb,1,7,external,numpy
+keyphrase_extraction.ipynb,1,8,external,pandas
+keyphrase_extraction.ipynb,1,9,external,matplotlib.pyplot
+keyphrase_extraction.ipynb,1,10,external,networkx
+keyphrase_extraction.ipynb,1,11,external,torch
+keyphrase_extraction.ipynb,1,11,external,yake
+keyphrase_extraction.ipynb,1,12,external,nltk.stem
+keyphrase_extraction.ipynb,1,13,external,sklearn.feature_extraction.text
+keyphrase_extraction.ipynb,1,14,external,sentence_transformers
+keyphrase_extraction.ipynb,1,15,external,scipy.optimize
+keyphrase_extraction.ipynb,1,16,external,scipy.stats
+keyphrase_extraction.ipynb,1,17,external,IPython.display
+keyphrase_extraction.ipynb,1,30,definition,download
+keyphrase_extraction.ipynb,1,52,definition,encoder
+keyphrase_extraction.ipynb,1,25,call,Path('cache')
+keyphrase_extraction.ipynb,1,25,call,Path('results')
+keyphrase_extraction.ipynb,1,28,call,"folder.mkdir(parents=True, exist_ok=True)"
+keyphrase_extraction.ipynb,1,40,call,"download(f'https://huggingface.co/datasets/taln-ls2n/inspec/resolve/{revision}/{path.name}', path)"
+keyphrase_extraction.ipynb,1,54,call,root.mkdir(exist_ok=True)
+keyphrase_extraction.ipynb,1,55,call,(root / '1_Pooling').mkdir(exist_ok=True)
+keyphrase_extraction.ipynb,1,57,call,"download(url + 'api/models/sentence-transformers/' + name + '/revision/' + versions[name], root / 'revision.json')"
+keyphrase_extraction.ipynb,1,64,call,"SentenceTransformer(str(root.resolve()), device='cpu', local_files_only=True)"
+keyphrase_extraction.ipynb,1,33,call,"subprocess.run(['curl', '-fsSL', '--retry', '3', url, '-o', str(temp)], check=True)"
+keyphrase_extraction.ipynb,1,34,call,temp.replace(dest)
+keyphrase_extraction.ipynb,1,58,call,(root / 'revision.json').read_bytes()
+keyphrase_extraction.ipynb,1,39,resource,.jsonl
+keyphrase_extraction.ipynb,1,57,resource,revision.json
+keyphrase_extraction.ipynb,1,63,call,"download(url + 'sentence-transformers/' + name + '/resolve/' + versions[name] + '/' + f, root / f)"
+keyphrase_extraction.ipynb,1,62,resource,model.safetensors
+keyphrase_extraction.ipynb,1,62,resource,config.json
+keyphrase_extraction.ipynb,1,62,resource,tokenizer.json
+keyphrase_extraction.ipynb,1,62,resource,tokenizer_config.json
+keyphrase_extraction.ipynb,1,62,resource,special_tokens_map.json
+keyphrase_extraction.ipynb,1,62,resource,vocab.txt
+keyphrase_extraction.ipynb,1,62,resource,modules.json
+keyphrase_extraction.ipynb,1,62,resource,1_Pooling/config.json
+keyphrase_extraction.ipynb,1,62,resource,sentence_bert_config.json
+keyphrase_extraction.ipynb,1,62,resource,config_sentence_transformers.json
+keyphrase_extraction.ipynb,1,41,call,path.read_bytes()
+keyphrase_extraction.ipynb,1,58,resource,revision.json
+keyphrase_extraction.ipynb,3,2,definition,runs
+keyphrase_extraction.ipynb,3,11,definition,candidates
+keyphrase_extraction.ipynb,3,24,definition,norm
+keyphrase_extraction.ipynb,3,27,definition,present
+keyphrase_extraction.ipynb,3,31,definition,unique
+keyphrase_extraction.ipynb,3,39,definition,baseline_order
+keyphrase_extraction.ipynb,3,43,definition,clean
+keyphrase_extraction.ipynb,3,54,definition,exact
+keyphrase_extraction.ipynb,3,66,definition,assignment
+keyphrase_extraction.ipynb,5,2,definition,fit
+keyphrase_extraction.ipynb,5,6,definition,graph
+keyphrase_extraction.ipynb,5,18,definition,vectors
+keyphrase_extraction.ipynb,5,35,definition,keybert
+keyphrase_extraction.ipynb,5,63,definition,extract
+keyphrase_extraction.ipynb,5,80,definition,yaker
+keyphrase_extraction.ipynb,5,31,call,dest.with_suffix('.time').write_text(str(elapsed))
+keyphrase_extraction.ipynb,5,32,call,"np.save(dest, a)"
+keyphrase_extraction.ipynb,5,20,resource,.npy
+keyphrase_extraction.ipynb,5,22,call,np.load(dest)
+keyphrase_extraction.ipynb,5,48,call,relevance.copy()
+keyphrase_extraction.ipynb,5,22,call,dest.with_suffix('.time').read_text()
+keyphrase_extraction.ipynb,5,31,resource,.time
+keyphrase_extraction.ipynb,5,22,resource,.time
+keyphrase_extraction.ipynb,7,13,call,"validation.to_csv(tables / 'validation.csv', index=False)"
+keyphrase_extraction.ipynb,7,14,call,"(tables / 'frozen.json').write_text(json.dumps(best, indent=2))"
+keyphrase_extraction.ipynb,7,13,resource,validation.csv
+keyphrase_extraction.ipynb,7,14,resource,frozen.json
+keyphrase_extraction.ipynb,9,1,external,threadpoolctl
+keyphrase_extraction.ipynb,9,27,call,"(predictions / 'test.jsonl').open('w', encoding='utf8')"
+keyphrase_extraction.ipynb,9,27,resource,test.jsonl
+keyphrase_extraction.ipynb,11,1,definition,save
+keyphrase_extraction.ipynb,11,38,definition,finish
+keyphrase_extraction.ipynb,11,25,call,"save(pd.DataFrame(quality), 'quality')"
+keyphrase_extraction.ipynb,11,26,call,"save(pd.DataFrame(stats), 'documents')"
+keyphrase_extraction.ipynb,11,32,call,"save(summary, 'summary')"
+keyphrase_extraction.ipynb,11,2,call,"frame.to_csv(folder / (name + '.csv'), index=False)"
+keyphrase_extraction.ipynb,11,40,call,"fig.savefig(figures / (name + '.png'), dpi=240, bbox_inches='tight')"
+keyphrase_extraction.ipynb,11,78,call,"save(example, 'weights')"
+keyphrase_extraction.ipynb,11,2,resource,.csv
+keyphrase_extraction.ipynb,11,40,resource,.png
+keyphrase_extraction.ipynb,13,22,call,"save(pd.DataFrame(detail), 'documents', metrics)"
+keyphrase_extraction.ipynb,13,23,call,"save(pd.DataFrame(semantic), 'semantic', metrics)"
+keyphrase_extraction.ipynb,13,24,call,"save(detail.groupby(['method', 'scope', 'k']).mean(numeric_only=True).reset_index().rename(columns={'AP': 'MAP', 'RR': 'MRR'}), 'exact', metrics)"
+keyphrase_extraction.ipynb,13,26,call,"save(semantic.groupby('method').agg(similarity=('similarity', 'mean'), redundancy=('redundancy', 'mean'), seconds=('seconds', 'mean'), total=('seconds', 'sum'), wall_total=('wall', 'sum')).reset_index(), 'efficiency', metrics)"
+keyphrase_extraction.ipynb,15,6,definition,interval
+keyphrase_extraction.ipynb,15,8,call,"save(pd.DataFrame([(m, wide[m].mean(), *interval(wide[m])) for m in main], columns=['method', 'mean', 'low', 'high']), 'intervals')"
+keyphrase_extraction.ipynb,15,27,call,"save(pd.DataFrame(groups), 'groups')"
+keyphrase_extraction.ipynb,15,20,call,"save(tests, 'paired')"
+keyphrase_extraction.ipynb,17,2,definition,bars
+keyphrase_extraction.ipynb,19,1,definition,inspect_document
+keyphrase_extraction.ipynb,19,20,call,"(predictions / 'examples.json').write_text(json.dumps(examples, indent=2), encoding='utf8')"
+keyphrase_extraction.ipynb,19,20,resource,examples.json
+keyphrase_extraction.ipynb,21,1,definition,demo
+restore_predictions.py,script,2,stdlib,argparse
+restore_predictions.py,script,3,stdlib,csv
+restore_predictions.py,script,4,stdlib,io
+restore_predictions.py,script,5,stdlib,hashlib
+restore_predictions.py,script,6,stdlib,json
+restore_predictions.py,script,7,stdlib,pathlib
+restore_predictions.py,script,23,definition,dataset
+restore_predictions.py,script,30,definition,phrase
+restore_predictions.py,script,35,definition,restore
+restore_predictions.py,script,24,call,(folder / (name + '.jsonl')).read_bytes()
+restore_predictions.py,script,11,call,(E / 'PILOT_AFTER.json').read_bytes()
+restore_predictions.py,script,13,resource,sota_extension/PILOT_RESULTS.csv
+restore_predictions.py,script,14,resource,sota_extension/one_predictions.json
+restore_predictions.py,script,15,resource,sota_extension/pilot_predictions.json
+restore_predictions.py,script,37,call,(E / 'test_ranks.json').read_bytes()
+restore_predictions.py,script,46,call,(E / 'example_ranks.json').read_bytes()
+restore_predictions.py,script,60,call,"(E / 'cases.csv').open(encoding='utf-8', newline='')"
+restore_predictions.py,script,86,call,"(E / 'PILOT_RESULTS.csv').open(encoding='utf-8', newline='')"
+restore_predictions.py,script,110,call,target.mkdir(exist_ok=False)
+restore_predictions.py,script,9,call,Path(__file__)
+restore_predictions.py,script,44,resource,results/predictions/test.jsonl
+restore_predictions.py,script,56,resource,results/predictions/examples.json
+restore_predictions.py,script,70,resource,supplement/cases.csv
+restore_predictions.py,script,73,call,(E / (mode + '_ranks.json')).read_bytes()
+restore_predictions.py,script,92,resource,sota_extension/PILOT_RESULTS.csv
+restore_predictions.py,script,113,call,"dest.parent.mkdir(parents=True, exist_ok=True)"
+restore_predictions.py,script,63,call,(E / 'case_indexes.json').read_bytes()
+restore_predictions.py,script,114,call,dest.open('xb')
+restore_predictions.py,script,115,call,stream.write(payload)
+restore_predictions.py,script,11,resource,PILOT_AFTER.json
+restore_predictions.py,script,24,resource,.jsonl
+restore_predictions.py,script,37,resource,test_ranks.json
+restore_predictions.py,script,46,resource,example_ranks.json
+restore_predictions.py,script,56,call,"json.dumps(examples, indent=2).replace('\n', '\r\n')"
+restore_predictions.py,script,60,resource,cases.csv
+restore_predictions.py,script,82,resource,_predictions.json
+restore_predictions.py,script,86,resource,PILOT_RESULTS.csv
+restore_predictions.py,script,63,resource,case_indexes.json
+restore_predictions.py,script,73,resource,_ranks.json
+sota_extension/assets.py,script,1,stdlib,hashlib
+sota_extension/assets.py,script,1,external,requests
+sota_extension/assets.py,script,1,external,psutil
+sota_extension/assets.py,script,1,stdlib,json
+sota_extension/assets.py,script,1,stdlib,zipfile
+sota_extension/assets.py,script,2,stdlib,pathlib
+sota_extension/assets.py,script,4,definition,fetch
+sota_extension/assets.py,script,18,call,P('bert').mkdir(exist_ok=True)
+sota_extension/assets.py,script,23,call,"fetch('https://raw.githubusercontent.com/EruM16/Attention-Seeker/e12063652d7ce8af7fddd2dae8e72f8aa2468aa8/UGIR_stopwords.txt', 'stop.txt')"
+sota_extension/assets.py,script,5,call,P(file)
+sota_extension/assets.py,script,19,resource,config.json
+sota_extension/assets.py,script,19,resource,vocab.txt
+sota_extension/assets.py,script,19,resource,tokenizer_config.json
+sota_extension/assets.py,script,19,resource,tokenizer.json
+sota_extension/assets.py,script,19,resource,model.safetensors
+sota_extension/assets.py,script,20,call,"fetch('https://huggingface.co/google-bert/bert-base-uncased/resolve/' + rev + '/' + f, 'bert/' + f)"
+sota_extension/assets.py,script,23,resource,https://raw.githubusercontent.com/EruM16/Attention-Seeker/e12063652d7ce8af7fddd2dae8e72f8aa2468aa8/UGIR_stopwords.txt
+sota_extension/assets.py,script,23,resource,stop.txt
+sota_extension/assets.py,script,25,resource,.jar
+sota_extension/assets.py,script,25,resource,-models.jar
+sota_extension/assets.py,script,26,call,"fetch(url + ext, 'core' + ext)"
+sota_extension/assets.py,script,11,call,P(file + '.part')
+sota_extension/assets.py,script,16,call,tmp.replace(path)
+sota_extension/assets.py,script,18,call,P('bert')
+sota_extension/assets.py,script,27,call,path.open('rb')
+sota_extension/assets.py,script,12,call,tmp.open('wb')
+sota_extension/assets.py,script,22,call,p.open('rb')
+sota_extension/assets.py,script,15,call,out.write(chunk)
+sota_extension/attention.py,script,2,external,torch
+sota_extension/attention.py,script,3,local,phrases
+sota_extension/attention.py,script,5,definition,compute
+sota_extension/attention.py,script,33,definition,aggregate
+sota_extension/attention.py,script,37,definition,compare
+sota_extension/baseline_check.py,script,2,stdlib,json
+sota_extension/baseline_check.py,script,2,stdlib,hashlib
+sota_extension/baseline_check.py,script,2,stdlib,csv
+sota_extension/baseline_check.py,script,3,local,guard
+sota_extension/baseline_check.py,script,5,local,metrics
+sota_extension/baseline_check.py,script,6,local,phrases
+sota_extension/baseline_check.py,script,7,definition,read
+sota_extension/baseline_check.py,script,10,definition,same
+sota_extension/baseline_check.py,script,13,call,read('results/metrics/documents.csv')
+sota_extension/baseline_check.py,script,14,call,read('results/metrics/semantic.csv')
+sota_extension/baseline_check.py,script,15,call,read('supplement/matches.csv')
+sota_extension/baseline_check.py,script,50,call,read('results/tables/intervals.csv')
+sota_extension/baseline_check.py,script,13,resource,results/metrics/documents.csv
+sota_extension/baseline_check.py,script,14,resource,results/metrics/semantic.csv
+sota_extension/baseline_check.py,script,15,resource,supplement/matches.csv
+sota_extension/baseline_check.py,script,50,resource,results/tables/intervals.csv
+sota_extension/baseline_check.py,script,54,call,read('results/tables/paired.csv')
+sota_extension/baseline_check.py,script,8,call,"open('../' + file, encoding='utf8')"
+sota_extension/baseline_check.py,script,19,call,P('../results/predictions/test.jsonl').read_text(encoding='utf8')
+sota_extension/baseline_check.py,script,54,resource,results/tables/paired.csv
+sota_extension/baseline_check.py,script,26,call,np.load('../cache/paraphrase-MiniLM-L3-v2/' + key + '.npy')
+sota_extension/baseline_check.py,script,19,call,P('../results/predictions/test.jsonl')
+sota_extension/baseline_check.py,script,19,resource,../results/predictions/test.jsonl
+sota_extension/baseline_check.py,script,26,resource,.npy
+sota_extension/guard.py,script,1,stdlib,os
+sota_extension/guard.py,script,1,external,psutil
+sota_extension/guard.py,script,1,stdlib,json
+sota_extension/guard.py,script,1,stdlib,sys
+sota_extension/guard.py,script,1,stdlib,time
+sota_extension/guard.py,script,1,stdlib,subprocess
+sota_extension/guard.py,script,2,stdlib,pathlib
+sota_extension/guard.py,script,4,definition,available
+sota_extension/guard.py,script,7,definition,check
+sota_extension/guard.py,script,12,definition,run
+sota_extension/guard.py,script,44,definition,docs
+sota_extension/guard.py,script,49,definition,body
+sota_extension/guard.py,script,23,call,"open(name + '.log', 'w', encoding='utf8')"
+sota_extension/guard.py,script,24,call,"subprocess.Popen(cmd, stdout=log, env=env)"
+sota_extension/guard.py,script,63,call,"run('pos_' + mode, ['java', '-Xmx768m', '-XX:ActiveProcessorCount=2', '-cp', 'core.jar;core-models.jar', 'Tag.java', *paths], 2.65, 1.45)"
+sota_extension/guard.py,script,41,call,P(name + '.json').write_text(json.dumps(record))
+sota_extension/guard.py,script,55,call,P('bert_one.json').read_text()
+sota_extension/guard.py,script,60,call,P(f'dev{i}.txt')
+sota_extension/guard.py,script,61,call,f.write_bytes(body(d).encode())
+sota_extension/guard.py,script,65,call,"run('bert_' + mode, [sys.executable, '-B', 'pilot.py', mode], 3.35, 2.1)"
+sota_extension/guard.py,script,67,call,"run(stage + '_' + mode, [sys.executable, '-B', stage + '.py', mode], 2.6, 1.65)"
+sota_extension/guard.py,script,23,resource,.log
+sota_extension/guard.py,script,63,resource,core.jar;core-models.jar
+sota_extension/guard.py,script,63,resource,Tag.java
+sota_extension/guard.py,script,41,call,P(name + '.json')
+sota_extension/guard.py,script,45,call,P('../cache/dev.jsonl').read_text(encoding='utf8')
+sota_extension/guard.py,script,55,call,P('bert_one.json')
+sota_extension/guard.py,script,60,resource,.txt
+sota_extension/guard.py,script,65,resource,pilot.py
+sota_extension/guard.py,script,15,call,P('hf')
+sota_extension/guard.py,script,55,resource,bert_one.json
+sota_extension/guard.py,script,67,resource,.py
+sota_extension/guard.py,script,41,resource,.json
+sota_extension/guard.py,script,45,call,P('../cache/dev.jsonl')
+sota_extension/guard.py,script,45,resource,../cache/dev.jsonl
+sota_extension/independent.py,script,2,stdlib,json
+sota_extension/independent.py,script,2,stdlib,re
+sota_extension/independent.py,script,2,stdlib,csv
+sota_extension/independent.py,script,2,stdlib,hashlib
+sota_extension/independent.py,script,2,external,psutil
+sota_extension/independent.py,script,3,stdlib,pathlib
+sota_extension/independent.py,script,4,definition,room
+sota_extension/independent.py,script,7,external,torch
+sota_extension/independent.py,script,7,external,numpy
+sota_extension/independent.py,script,7,external,nltk
+sota_extension/independent.py,script,8,external,transformers
+sota_extension/independent.py,script,9,external,nltk.stem
+sota_extension/independent.py,script,10,external,scipy.optimize
+sota_extension/independent.py,script,12,definition,key
+sota_extension/independent.py,script,14,definition,load
+sota_extension/independent.py,script,17,call,load('pilot_predictions.json')
+sota_extension/independent.py,script,28,call,"AutoTokenizer.from_pretrained('bert', local_files_only=True)"
+sota_extension/independent.py,script,17,resource,pilot_predictions.json
+sota_extension/independent.py,script,14,call,Path(f).read_bytes()
+sota_extension/independent.py,script,21,call,Path('pos_pilot.log').read_text()
+sota_extension/independent.py,script,24,call,"open('PILOT_RESULTS.csv', encoding='utf8')"
+sota_extension/independent.py,script,22,call,Path('stop.txt').read_text(encoding='utf8')
+sota_extension/independent.py,script,24,resource,PILOT_RESULTS.csv
+sota_extension/independent.py,script,14,call,Path(f)
+sota_extension/independent.py,script,15,call,Path('../cache/dev.jsonl').read_text(encoding='utf8')
+sota_extension/independent.py,script,21,call,Path('pos_pilot.log')
+sota_extension/independent.py,script,20,call,load('one_predictions.json')
+sota_extension/independent.py,script,21,resource,pos_pilot.log
+sota_extension/independent.py,script,22,call,Path('stop.txt')
+sota_extension/independent.py,script,15,call,Path('../cache/dev.jsonl')
+sota_extension/independent.py,script,20,resource,one_predictions.json
+sota_extension/independent.py,script,22,resource,stop.txt
+sota_extension/independent.py,script,27,call,"AutoModel.from_pretrained('bert', local_files_only=True, attn_implementation='eager', add_pooling_layer=False)"
+sota_extension/independent.py,script,15,resource,../cache/dev.jsonl
+sota_extension/metrics.py,script,1,external,numpy
+sota_extension/metrics.py,script,2,external,scipy.optimize
+sota_extension/metrics.py,script,3,external,scipy.stats
+sota_extension/metrics.py,script,4,local,phrases
+sota_extension/metrics.py,script,6,definition,exact
+sota_extension/metrics.py,script,16,definition,oracle
+sota_extension/metrics.py,script,21,definition,semantic
+sota_extension/metrics.py,script,33,definition,evaluate_vectors
+sota_extension/metrics.py,script,43,definition,paired
+sota_extension/metrics.py,script,37,definition,stack
+sota_extension/phrases.py,script,1,stdlib,pathlib
+sota_extension/phrases.py,script,2,stdlib,re
+sota_extension/phrases.py,script,3,stdlib,functools
+sota_extension/phrases.py,script,4,external,nltk.stem
+sota_extension/phrases.py,script,5,external,sklearn.feature_extraction.text
+sota_extension/phrases.py,script,8,definition,norm
+sota_extension/phrases.py,script,11,definition,unique
+sota_extension/phrases.py,script,17,definition,native
+sota_extension/phrases.py,script,39,definition,shared
+sota_extension/phrases.py,script,56,definition,align
+sota_extension/phrases.py,script,69,definition,suppress_nested
+sota_extension/phrases.py,script,78,definition,rank
+sota_extension/phrases.py,script,19,call,Path('stop.txt').read_text(encoding='utf8')
+sota_extension/phrases.py,script,19,call,Path('stop.txt')
+sota_extension/phrases.py,script,19,resource,stop.txt
+sota_extension/pilot.py,script,1,stdlib,time
+sota_extension/pilot.py,script,4,stdlib,json
+sota_extension/pilot.py,script,4,stdlib,sys
+sota_extension/pilot.py,script,4,stdlib,gc
+sota_extension/pilot.py,script,4,stdlib,hashlib
+sota_extension/pilot.py,script,5,local,guard
+sota_extension/pilot.py,script,7,external,torch
+sota_extension/pilot.py,script,12,external,transformers
+sota_extension/pilot.py,script,13,local,phrases
+sota_extension/pilot.py,script,14,local,attention
+sota_extension/pilot.py,script,27,definition,process
+sota_extension/pilot.py,script,21,call,"BertTokenizerFast.from_pretrained('bert', local_files_only=True)"
+sota_extension/pilot.py,script,72,call,"P(mode + '_predictions.json').write_text(json.dumps(records, allow_nan=False))"
+sota_extension/pilot.py,script,19,call,P('bert/model.safetensors').open('rb')
+sota_extension/pilot.py,script,16,call,P('pos_' + mode + '.log').read_text()
+sota_extension/pilot.py,script,72,call,P(mode + '_predictions.json')
+sota_extension/pilot.py,script,19,call,P('bert/model.safetensors')
+sota_extension/pilot.py,script,69,call,P('one_predictions.json').read_bytes()
+sota_extension/pilot.py,script,16,call,P('pos_' + mode + '.log')
+sota_extension/pilot.py,script,19,resource,bert/model.safetensors
+sota_extension/pilot.py,script,72,resource,_predictions.json
+sota_extension/pilot.py,script,69,call,P('one_predictions.json')
+sota_extension/pilot.py,script,16,resource,.log
+sota_extension/pilot.py,script,22,call,"BertModel.from_pretrained('bert', add_pooling_layer=False, attn_implementation='eager', local_files_only=True)"
+sota_extension/pilot.py,script,69,resource,one_predictions.json
+sota_extension/score.py,script,2,stdlib,csv
+sota_extension/score.py,script,2,stdlib,json
+sota_extension/score.py,script,2,stdlib,sys
+sota_extension/score.py,script,2,stdlib,time
+sota_extension/score.py,script,3,local,guard
+sota_extension/score.py,script,5,external,torch
+sota_extension/score.py,script,6,external,transformers
+sota_extension/score.py,script,7,local,phrases
+sota_extension/score.py,script,8,local,metrics
+sota_extension/score.py,script,19,definition,embed
+sota_extension/score.py,script,15,call,"AutoTokenizer.from_pretrained(folder, local_files_only=True)"
+sota_extension/score.py,script,48,call,"P(mode + '_scores.csv').open('w', newline='')"
+sota_extension/score.py,script,26,call,P(mode + '_predictions.json').read_bytes()
+sota_extension/score.py,script,48,call,P(mode + '_scores.csv')
+sota_extension/score.py,script,26,call,P(mode + '_predictions.json')
+sota_extension/score.py,script,48,resource,_scores.csv
+sota_extension/score.py,script,16,call,"AutoModel.from_pretrained(folder, local_files_only=True)"
+sota_extension/score.py,script,26,resource,_predictions.json
+sota_extension/setup_env.py,script,2,stdlib,venv
+sota_extension/setup_env.py,script,2,stdlib,shutil
+sota_extension/setup_env.py,script,2,stdlib,importlib.metadata
+sota_extension/setup_env.py,script,2,stdlib,sys
+sota_extension/setup_env.py,script,2,external,psutil
+sota_extension/setup_env.py,script,3,stdlib,pathlib
+sota_extension/setup_env.py,script,6,call,Path('env/Lib/site-packages')
+sota_extension/setup_env.py,script,18,call,Path('requirements-pilot.txt').write_text('\n'.join(pins) + '\n')
+sota_extension/setup_env.py,script,18,call,Path('requirements-pilot.txt')
+sota_extension/setup_env.py,script,16,call,"(dest / f).parent.mkdir(parents=True, exist_ok=True)"
+sota_extension/setup_env.py,script,18,resource,requirements-pilot.txt
+sota_extension/setup_env.py,script,17,call,"shutil.copyfile(src, dest / f)"
+sota_extension/summarize.py,script,1,stdlib,json
+sota_extension/summarize.py,script,1,stdlib,csv
+sota_extension/summarize.py,script,1,stdlib,statistics
+sota_extension/summarize.py,script,2,stdlib,pathlib
+sota_extension/summarize.py,script,4,call,load('pilot_predictions')
+sota_extension/summarize.py,script,18,call,"open('PILOT_RESULTS.csv', 'w', newline='', encoding='utf8')"
+sota_extension/summarize.py,script,3,call,P(f + '.json').read_bytes()
+sota_extension/summarize.py,script,5,call,open('pilot_scores.csv')
+sota_extension/summarize.py,script,18,resource,PILOT_RESULTS.csv
+sota_extension/summarize.py,script,5,resource,pilot_scores.csv
+sota_extension/summarize.py,script,3,call,P(f + '.json')
+sota_extension/summarize.py,script,17,call,load(stage + '_' + mode)
+sota_extension/summarize.py,script,3,resource,.json
+sota_extension/Tag.java,java,1,java,import edu.stanford.nlp.pipeline.*;
+sota_extension/Tag.java,java,2,java,import edu.stanford.nlp.ling.*;
+sota_extension/Tag.java,java,3,java,import edu.stanford.nlp.util.*;
+sota_extension/Tag.java,java,4,java,import java.util.*;
+sota_extension/Tag.java,java,5,java,import java.nio.file.*;
+sota_extension/Tag.java,java,6,java,class Tag {
+sota_extension/Tag.java,java,7,java,public static void main(String[] args) throws Exception {
+sota_extension/Tag.java,java,9,java,"props.setProperty(""annotators"",""tokenize,ssplit,pos"");"
+sota_extension/Tag.java,java,10,java,"props.setProperty(""threads"",""1"");"
+sota_extension/Tag.java,java,11,java,"props.setProperty(""pos.nthreads"",""1"");"
+sota_extension/Tag.java,java,15,java,String raw=Files.readString(Path.of(file));
+sota_extension/test_pilot.py,script,1,stdlib,unittest
+sota_extension/test_pilot.py,script,1,external,torch
+sota_extension/test_pilot.py,script,1,stdlib,json
+sota_extension/test_pilot.py,script,2,local,guard
+sota_extension/test_pilot.py,script,3,local,attention
+sota_extension/test_pilot.py,script,4,local,phrases
+sota_extension/test_pilot.py,script,5,local,metrics
+sota_extension/test_pilot.py,script,7,definition,Checks
+sota_extension/test_pilot.py,script,8,definition,test_assignment
+sota_extension/test_pilot.py,script,14,definition,test_empty
+sota_extension/test_pilot.py,script,18,definition,test_repeated
+sota_extension/test_pilot.py,script,23,definition,test_truncation
+sota_extension/test_pilot.py,script,30,definition,test_pairs
+sota_extension/test_pilot.py,script,32,definition,test_saved
+sota_extension/test_pilot.py,script,33,call,P('pilot_predictions.json').read_bytes()
+sota_extension/test_pilot.py,script,24,call,P('one_predictions.json').read_bytes()
+sota_extension/test_pilot.py,script,33,call,P('pilot_predictions.json')
+sota_extension/test_pilot.py,script,24,call,P('one_predictions.json')
+sota_extension/test_pilot.py,script,33,resource,pilot_predictions.json
+sota_extension/test_pilot.py,script,24,resource,one_predictions.json
+supplement.py,script,2,stdlib,hashlib
+supplement.py,script,3,stdlib,json
+supplement.py,script,4,stdlib,pathlib
+supplement.py,script,5,external,pandas
+supplement.py,script,8,stdlib,re
+supplement.py,script,8,external,numpy
+supplement.py,script,9,stdlib,functools
+supplement.py,script,10,external,nltk.stem
+supplement.py,script,11,external,sklearn.feature_extraction.text
+supplement.py,script,12,external,scipy.optimize
+supplement.py,script,15,definition,score
+supplement.py,script,24,definition,top
+supplement.py,script,27,definition,tests
+supplement.py,script,41,definition,records
+supplement.py,script,44,definition,build
+supplement.py,script,92,call,P('supplement').mkdir(exist_ok=True)
+supplement.py,script,6,call,P('keyphrase_extraction.ipynb').read_bytes()
+supplement.py,script,48,call,records('cache/test.jsonl')
+supplement.py,script,48,call,records('results/predictions/test.jsonl')
+supplement.py,script,94,call,"frame.to_csv(P('supplement') / (name + '.csv'), index=False)"
+supplement.py,script,45,call,records('cache/train.jsonl')
+supplement.py,script,48,resource,cache/test.jsonl
+supplement.py,script,48,resource,results/predictions/test.jsonl
+supplement.py,script,92,call,P('supplement')
+supplement.py,script,6,call,P('keyphrase_extraction.ipynb')
+supplement.py,script,42,call,P(file).read_text(encoding='utf8')
+supplement.py,script,45,resource,cache/train.jsonl
+supplement.py,script,59,call,np.load(P('cache/paraphrase-MiniLM-L3-v2') / (key + '.npy'))
+supplement.py,script,94,call,P('supplement')
+supplement.py,script,6,resource,keyphrase_extraction.ipynb
+supplement.py,script,94,resource,.csv
+supplement.py,script,42,call,P(file)
+supplement.py,script,59,call,P('cache/paraphrase-MiniLM-L3-v2')
+supplement.py,script,59,resource,.npy
+verify_pilot_evidence.py,script,2,stdlib,csv
+verify_pilot_evidence.py,script,3,stdlib,json
+verify_pilot_evidence.py,script,4,stdlib,argparse
+verify_pilot_evidence.py,script,5,stdlib,re
+verify_pilot_evidence.py,script,6,stdlib,math
+verify_pilot_evidence.py,script,7,stdlib,pathlib
+verify_pilot_evidence.py,script,8,stdlib,functools
+verify_pilot_evidence.py,script,10,external,nltk.stem
+verify_pilot_evidence.py,script,11,local,restore_predictions
+verify_pilot_evidence.py,script,12,stdlib,hashlib
+verify_pilot_evidence.py,script,18,definition,norm
+verify_pilot_evidence.py,script,22,definition,verify
+verify_pilot_evidence.py,script,32,call,(ROOT / 'sota_extension/pilot_scores.csv').open(encoding='utf-8')
+verify_pilot_evidence.py,script,14,call,Path(__file__)
+verify_pilot_evidence.py,script,29,resource,sota_extension/pilot_predictions.json
+verify_pilot_evidence.py,script,31,resource,sota_extension/one_predictions.json
+verify_pilot_evidence.py,script,32,resource,sota_extension/pilot_scores.csv
+verify_release.py,script,2,stdlib,csv
+verify_release.py,script,3,stdlib,hashlib
+verify_release.py,script,4,stdlib,json
+verify_release.py,script,5,stdlib,math
+verify_release.py,script,6,stdlib,collections
+verify_release.py,script,7,stdlib,pathlib
+verify_release.py,script,8,stdlib,statistics
+verify_release.py,script,13,definition,require
+verify_release.py,script,18,definition,read
+verify_release.py,script,23,definition,group
+verify_release.py,script,30,definition,compare
+verify_release.py,script,44,definition,main
+verify_release.py,script,32,call,read(aggregate)
+verify_release.py,script,61,call,read('sota_extension/pilot_scores.csv')
+verify_release.py,script,19,call,"(ROOT / path).open(encoding='utf-8', newline='')"
+verify_release.py,script,31,call,read(detail)
+verify_release.py,script,52,resource,keyphrase_extraction.ipynb
+verify_release.py,script,52,resource,archive/graph_check.ipynb
+verify_release.py,script,52,resource,archive/replay.ipynb
+verify_release.py,script,55,resource,results/metrics/documents.csv
+verify_release.py,script,55,resource,results/metrics/exact.csv
+verify_release.py,script,59,resource,supplement/matches.csv
+verify_release.py,script,59,resource,supplement/macro.csv
+verify_release.py,script,61,resource,sota_extension/pilot_scores.csv
+verify_release.py,script,10,call,Path(__file__)
+verify_release.py,script,45,call,(ROOT / 'SHA256SUMS').read_text(encoding='utf-8')
+verify_release.py,script,53,call,(ROOT / path).read_bytes()
+verify_release.py,script,50,call,file.read_bytes()
+verify_resources.py,script,2,stdlib,argparse
+verify_resources.py,script,3,stdlib,csv
+verify_resources.py,script,4,stdlib,hashlib
+verify_resources.py,script,5,stdlib,pathlib
+verify_resources.py,script,11,definition,group
+verify_resources.py,script,23,definition,main
+verify_resources.py,script,1,resource,Read-only input checks against the release manifest. Run verify_release.py first.
+verify_resources.py,script,29,call,"(ROOT / 'FILE_MANIFEST.csv').open(encoding='utf-8', newline='')"
+verify_resources.py,script,7,call,Path(__file__)
+verify_resources.py,script,12,resource,cache/train.jsonl
+verify_resources.py,script,12,resource,cache/dev.jsonl
+verify_resources.py,script,12,resource,cache/test.jsonl
+verify_resources.py,script,14,resource,sota_extension/core.jar
+verify_resources.py,script,14,resource,sota_extension/core-models.jar
+verify_resources.py,script,14,resource,sota_extension/stop.txt
+verify_resources.py,script,18,resource,.npy
+verify_resources.py,script,18,resource,.time
+verify_resources.py,script,29,resource,FILE_MANIFEST.csv
+verify_resources.py,script,39,call,(ROOT / path).open('rb')
+verify_scores.py,script,2,stdlib,argparse
+verify_scores.py,script,3,stdlib,csv
+verify_scores.py,script,4,stdlib,json
+verify_scores.py,script,5,stdlib,math
+verify_scores.py,script,6,stdlib,re
+verify_scores.py,script,7,stdlib,pathlib
+verify_scores.py,script,8,external,numpy
+verify_scores.py,script,9,external,scipy.optimize
+verify_scores.py,script,10,external,scipy.sparse
+verify_scores.py,script,11,external,scipy.sparse.csgraph
+verify_scores.py,script,12,external,scipy.stats
+verify_scores.py,script,17,definition,read
+verify_scores.py,script,22,definition,check
+verify_scores.py,script,28,definition,exact
+verify_scores.py,script,39,definition,semantic
+verify_scores.py,script,61,definition,statistics
+verify_scores.py,script,90,definition,labels
+verify_scores.py,script,110,definition,main
+verify_scores.py,script,31,definition,gain
+verify_scores.py,script,64,definition,bounds
+verify_scores.py,script,91,external,nltk.stem
+verify_scores.py,script,92,stdlib,functools
+verify_scores.py,script,93,local,restore_predictions
+verify_scores.py,script,95,definition,norm
+verify_scores.py,script,114,call,read('results/metrics/documents.csv')
+verify_scores.py,script,115,call,read('results/metrics/semantic.csv')
+verify_scores.py,script,116,call,read('supplement/matches.csv')
+verify_scores.py,script,120,call,read('evidence/score_inputs.csv')
+verify_scores.py,script,18,call,"(ROOT / name).open(encoding='utf-8', newline='')"
+verify_scores.py,script,67,call,read('results/tables/intervals.csv')
+verify_scores.py,script,72,call,read('results/tables/paired.csv')
+verify_scores.py,script,114,resource,results/metrics/documents.csv
+verify_scores.py,script,115,resource,results/metrics/semantic.csv
+verify_scores.py,script,116,resource,supplement/matches.csv
+verify_scores.py,script,120,resource,evidence/score_inputs.csv
+verify_scores.py,script,14,call,Path(__file__)
+verify_scores.py,script,67,resource,results/tables/intervals.csv
+verify_scores.py,script,72,resource,results/tables/paired.csv
+verify_scores.py,script,98,call,(folder / 'test.jsonl').read_bytes()
+verify_scores.py,script,98,resource,test.jsonl

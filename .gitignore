@@ -190,3 +190,8 @@ regression_baseline/
 !/sota_extension/test_pilot_pilot.json
 !/verify_pilot_evidence.py
 !/verify_scores.py
+
+!/DEPENDENCY_AUDIT.md
+!/DEPENDENCY_TRACE.csv
+!/dependency-versions.txt
+!/verify_resources.py

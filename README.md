@@ -661,6 +661,8 @@ The loop and vectorized paths produced identical normalized rank lists in 66 doc
 
 ## Installation and reproduction
 
+See the [dependency audit](DEPENDENCY_AUDIT.md) for a Python launcher fallback, explicit kernel selection, observed package versions and resource checks.
+
 ### Choose the appropriate workflow
 
 The published CSVs and figures can be inspected without downloading anything. **Use a disposable clone for execution.** The notebook writes the results directories and recomputes development selection. The pilot also refreshes reports. Keep a pristine copy for comparison. No modern held-out runner is supplied.
