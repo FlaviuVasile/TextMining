@@ -6,7 +6,7 @@ On **500 held-out Inspec documents**, the MiniLM implementation of KeyBERT with 
 
 [Notebook](keyphrase_extraction.ipynb) · [Test scores](results/metrics/exact.csv) · [Statistical comparisons](results/tables/paired.csv) · [Pilot audit](sota_extension/PILOT_AUDIT.md) · [Distribution notes](PUBLICATION.md)
 
-**Independent review.** Start with [REVIEW.md](REVIEW.md) to verify this distribution and recompute aggregate scores offline before running any experiments.
+**Independent review.** Start with [PEER_REVIEW_GUIDE.md](PEER_REVIEW_GUIDE.md) and [the artifact map](FILE_MANIFEST.csv) to verify this distribution and recompute aggregate scores offline before running any experiments.
 
 ## Contents
 
@@ -108,7 +108,7 @@ Inspec remains useful because short technical texts admit inexpensive paired exp
     └── proposed_freeze.json         proposed settings for a future comparison
 ```
 
-The notebook is the primary entry point. The [graph check](archive/graph_check.ipynb) and [replay notebook](archive/replay.ipynb) record earlier work. The distribution keeps source cells and removes execution outputs. Some archived verification paths require the complete original workspace.
+The notebook is the primary entry point. The [graph check](archive/graph_check.ipynb) and [replay notebook](archive/replay.ipynb) record earlier work. The entry notebooks keep source cells without outputs. [Historical copies](archive/executed/) retain safe outputs with private records and path warnings removed. Some archived verification paths require the complete original workspace.
 
 ### Data flow
 
@@ -801,7 +801,7 @@ The [execution record](AUDIT.md) reports **1,729.42 s** for the first complete P
 | A cached semantic array is missing | Regenerate the baseline in a separate workspace with the original pool ordering. Do not silently substitute another model |
 | The pilot reports insufficient memory | Stop and retry when the required free RAM is available. Preserve precision and the two attention passes |
 | Java or POS loading fails | Check Java 21 on PATH and that both CoreNLP JARs were acquired by `assets.py` |
-| A historical audit command reports missing files | Check [PUBLICATION.md](PUBLICATION.md). Historical manifests, execution logs and raw prediction files are absent by design |
+| A historical audit command reports missing files | Check [PUBLICATION.md](PUBLICATION.md). The public tree differs from the original audit workspace. Use the [new guide](PEER_REVIEW_GUIDE.md) for restored evidence |
 | Rerunning changes many files | Keep the pristine checkout for comparison. Execution regenerates timing fields, outputs and some tracked evidence |
 
 ## Interactive demonstration
@@ -902,7 +902,7 @@ try {
 }
 ```
 
-The [original recheck](INDEPENDENT_RECHECK.md) and [pilot recheck](sota_extension/INDEPENDENT_PILOT_RECHECK.md) also describe checks against historical backups. Full manifest verification requires the original research workspace. This copy deliberately omits those personal paths, full-text records, large caches and executed artifacts. The [pilot artifact digests](sota_extension/PILOT_ARTIFACTS.json) identify files from the recorded environment, including external resources that must be reacquired separately.
+The [original recheck](INDEPENDENT_RECHECK.md) and [pilot recheck](sota_extension/INDEPENDENT_PILOT_RECHECK.md) also describe checks against historical backups. Full manifest verification requires the original research workspace. This copy deliberately omits those personal paths, full-text records, large caches and unrestricted copies of executed notebooks. The [pilot artifact digests](sota_extension/PILOT_ARTIFACTS.json) identify files from the recorded environment, including external resources that must be reacquired separately.
 
 ## Limitations and future work
 

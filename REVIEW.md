@@ -1,5 +1,7 @@
 # Independent review
 
+For the expanded local distribution, read [PEER_REVIEW_GUIDE.md](PEER_REVIEW_GUIDE.md). The clone command below retrieves only what has actually been published.
+
 Start in a new directory with Git and Python 3.11 or later. These PowerShell commands read the public distribution. They do not download data, load models or execute the notebook.
 
 ```powershell
